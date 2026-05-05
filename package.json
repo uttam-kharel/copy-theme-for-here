@@ -12,7 +12,7 @@
         "prepare": "husky"
     },
     "lint-staged": {
-        "*.{js,ts,css,html,blade.php,json,md}": "prettier --write",
+        "*.{js,ts,cjs,css,html,blade.php,json,md}": "prettier --write",
         "*.css": "stylelint --fix",
         "*.php": "./vendor/bin/pint --dirty"
     },
