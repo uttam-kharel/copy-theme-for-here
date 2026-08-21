@@ -1,0 +1,55 @@
+/* Public website layout primitives: page shell, section rhythm, headings. */
+
+.section {
+    padding-block: 4.5rem;
+}
+
+@media (width >= 48rem) {
+    .section {
+        padding-block: 6rem;
+    }
+}
+
+.section--muted {
+    background-color: var(--surface-muted);
+}
+
+.section--sunken {
+    background-color: var(--surface-sunken);
+}
+
+.section-head {
+    margin-inline: auto;
+    max-width: 42rem;
+    text-align: center;
+}
+
+.section-head__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    background-color: var(--color-primary-50);
+    color: var(--color-primary-700);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    padding: 0.375rem 1rem;
+    text-transform: uppercase;
+
+    .dark & {
+        background-color: var(--color-primary-950);
+        color: var(--color-primary-300);
+    }
+}
+
+.section-head__title {
+    margin-top: 1rem;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+}
+
+.section-head__subtitle {
+    margin-top: 1rem;
+    color: var(--content-muted);
+    font-size: 1.0625rem;
+}

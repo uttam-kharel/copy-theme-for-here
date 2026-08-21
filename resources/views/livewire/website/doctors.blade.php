@@ -1,0 +1,50 @@
+<div>
+<x-ui.section-heading eyebrow="Our team" title="Meet Our Specialists"
+    subtitle="Internationally trained doctors who treat patients, not just conditions." />
+
+<div class="mx-auto mb-10 flex max-w-7xl flex-wrap justify-center gap-2 px-4 sm:px-6">
+    <button wire:click="$set('department', null)"
+        class="btn btn--sm {{ $department === null ? 'btn--primary' : 'btn--outline' }}">
+        All
+    </button>
+    @foreach ($departments as $departmentOption)
+        <button wire:click="$set('department', {{ $departmentOption->id }})"
+            class="btn btn--sm {{ $department === $departmentOption->id ? 'btn--primary' : 'btn--outline' }}">
+            {{ $departmentOption->name }}
+        </button>
+    @endforeach
+</div>
+
+<div class="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+    @if ($doctors->isEmpty())
+        <x-ui.empty-state icon="stethoscope" title="No doctors found"
+            description="Please check back soon or try a different department." />
+    @else
+        <div class="doctors-grid !mt-0">
+            @foreach ($doctors as $doctor)
+                <article class="card card--interactive doctor-card">
+                    <div class="doctor-card__photo">
+                        @if ($doctor->photo)
+                            <img src="{{ Storage::url($doctor->photo) }}" alt="{{ $doctor->name }}" loading="lazy" />
+                        @else
+                            <span class="doctor-card__initials">
+                                {{ collect(explode(' ', str_replace('Dr.', '', $doctor->name)))->map(fn ($word) => mb_substr($word, 0, 1))->implode('') }}
+                            </span>
+                        @endif
+                    </div>
+                    <div class="doctor-card__body">
+                        <h3 class="doctor-card__name">{{ $doctor->name }}</h3>
+                        <p class="doctor-card__designation">{{ $doctor->designation }}</p>
+                        @if ($doctor->department)
+                            <p class="mt-1 text-xs font-medium text-content-muted">{{ $doctor->department->name }}</p>
+                        @endif
+                        @if ($doctor->qualification)
+                            <p class="doctor-card__qualification">{{ $doctor->qualification }}</p>
+                        @endif
+                    </div>
+                </article>
+            @endforeach
+        </div>
+    @endif
+</div>
+</div>

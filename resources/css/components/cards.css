@@ -1,0 +1,27 @@
+/* Generic raised card surface. */
+
+@layer components {
+    .card {
+        background-color: var(--surface-raised);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-card);
+    }
+
+    .card__body {
+        padding: 1.25rem;
+    }
+
+    .card--interactive {
+        transition:
+            transform 200ms ease,
+            box-shadow 200ms ease,
+            border-color 200ms ease;
+
+        &:hover {
+            border-color: var(--color-primary-300);
+            box-shadow: var(--shadow-lift);
+            transform: translateY(-3px);
+        }
+    }
+}

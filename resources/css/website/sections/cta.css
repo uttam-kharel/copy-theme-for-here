@@ -1,0 +1,36 @@
+/* CTA strip. */
+
+.cta-strip {
+    background:
+        radial-gradient(40rem 20rem at 85% 120%, rgb(255 255 255 / 12%), transparent 60%),
+        linear-gradient(120deg, var(--color-primary-600), var(--color-secondary-700));
+    border-radius: 1.5rem;
+    color: #fff;
+    padding: 3.5rem 2rem;
+    text-align: center;
+
+    @media (width >= 48rem) {
+        padding: 4.5rem;
+    }
+}
+
+.cta-strip__title {
+    color: #fff;
+    font-size: clamp(1.625rem, 1.2rem + 1.8vw, 2.25rem);
+}
+
+.cta-strip__text {
+    color: rgb(255 255 255 / 85%);
+    margin-inline: auto;
+    margin-top: 0.875rem;
+    max-width: 36rem;
+}
+
+.btn--inverse {
+    background-color: #fff;
+    color: var(--color-primary-800);
+
+    &:hover {
+        background-color: var(--color-primary-50);
+    }
+}

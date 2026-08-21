@@ -1,0 +1,61 @@
+/* Admin topbar. */
+
+.topbar {
+    align-items: center;
+    background-color: var(--surface-raised);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 0.875rem 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+}
+
+.topbar__left {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+}
+
+.topbar__page {
+    color: var(--content-strong);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.topbar__actions {
+    align-items: center;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.topbar__user {
+    align-items: center;
+    display: flex;
+    gap: 0.625rem;
+}
+
+.topbar__avatar {
+    align-items: center;
+    background-color: var(--color-primary-600);
+    border-radius: 9999px;
+    color: #fff;
+    display: inline-flex;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    height: 2.125rem;
+    justify-content: center;
+    width: 2.125rem;
+}
+
+.topbar__user-name {
+    color: var(--content-strong);
+    font-size: 0.8125rem;
+    font-weight: 600;
+
+    @media (width < 40rem) {
+        display: none;
+    }
+}

@@ -1,0 +1,78 @@
+/* About section. */
+
+.about__grid {
+    align-items: center;
+    display: grid;
+    gap: 3rem;
+
+    @media (width >= 64rem) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.about__media {
+    position: relative;
+}
+
+.about__image {
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-lift);
+    object-fit: cover;
+    width: 100%;
+}
+
+.about__badge {
+    background-color: var(--color-primary-600);
+    border-radius: 1.25rem;
+    bottom: -1.25rem;
+    box-shadow: var(--shadow-lift);
+    color: #fff;
+    padding: 1.125rem 1.5rem;
+    position: absolute;
+}
+
+.about__badge-value {
+    font-size: 1.875rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.about__badge-label {
+    color: rgb(255 255 255 / 80%);
+    font-size: 0.8125rem;
+    margin-top: 0.25rem;
+}
+
+.about__body {
+    color: var(--content-muted);
+    margin-top: 1.25rem;
+}
+
+.about__bullets {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+
+    @media (width >= 40rem) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.about__bullet {
+    align-items: flex-start;
+    color: var(--content-strong);
+    display: flex;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    gap: 0.625rem;
+
+    svg {
+        color: var(--color-primary-600);
+        flex-shrink: 0;
+        margin-top: 0.1875rem;
+
+        .dark & {
+            color: var(--color-primary-400);
+        }
+    }
+}

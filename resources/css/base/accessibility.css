@@ -1,0 +1,38 @@
+/* Accessibility helpers: skip link, consistent focus, reduced motion. */
+
+.skip-link {
+    position: absolute;
+    inset-inline-start: 1rem;
+    top: -100%;
+    z-index: 100;
+    border-radius: 0.5rem;
+    background-color: var(--color-primary-600);
+    color: #fff;
+    font-weight: 500;
+    padding: 0.625rem 1rem;
+    transition: top 150ms ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-primary-600);
+    outline-offset: 2px;
+}
+
+.dark :focus-visible {
+    outline-color: var(--color-primary-400);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}

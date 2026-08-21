@@ -1,0 +1,61 @@
+/* Design tokens registered with Tailwind v4. Generates utilities (bg-primary-600,
+   font-sans, shadow-card, …) and exposes each value as a CSS custom property. */
+
+@theme {
+    --font-sans:
+        'Poppins', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+    /* Brand — teal */
+    --color-primary-50: #f0faf9;
+    --color-primary-100: #d9f2f0;
+    --color-primary-200: #b3e5e1;
+    --color-primary-300: #82d2cc;
+    --color-primary-400: #4db8b0;
+    --color-primary-500: #269c93;
+    --color-primary-600: #0e7c7b;
+    --color-primary-700: #0b6564;
+    --color-primary-800: #0a5050;
+    --color-primary-900: #094342;
+    --color-primary-950: #042625;
+
+    /* Secondary — deep clinical blue */
+    --color-secondary-50: #f0f7fb;
+    --color-secondary-100: #dcecf5;
+    --color-secondary-200: #c0dced;
+    --color-secondary-300: #94c5df;
+    --color-secondary-400: #5fa5cc;
+    --color-secondary-500: #3a87b2;
+    --color-secondary-600: #046095;
+    --color-secondary-700: #074e78;
+    --color-secondary-800: #0a4364;
+    --color-secondary-900: #0d3a55;
+    --color-secondary-950: #08253a;
+
+    /* Accent — warm amber for highlights & ratings */
+    --color-accent-300: #ffd489;
+    --color-accent-400: #ffb954;
+    --color-accent-500: #f59e0b;
+    --color-accent-600: #d98701;
+
+    /* Semantic aliases mapped to runtime-swappable variables */
+    --color-surface: var(--surface);
+    --color-surface-muted: var(--surface-muted);
+    --color-surface-sunken: var(--surface-sunken);
+    --color-surface-raised: var(--surface-raised);
+    --color-content-strong: var(--content-strong);
+    --color-content: var(--content);
+    --color-content-muted: var(--content-muted);
+    --color-content-inverted: var(--content-inverted);
+    --color-line: var(--line);
+    --color-line-strong: var(--line-strong);
+    --shadow-card: 0 1px 2px rgb(11 32 39 / 6%), 0 8px 24px -12px rgb(11 32 39 / 14%);
+    --shadow-lift: 0 2px 4px rgb(11 32 39 / 8%), 0 18px 40px -16px rgb(11 32 39 / 24%);
+    --radius-card: 1rem;
+    --breakpoint-xs: 26rem;
+}
+
+@theme inline {
+    --ring-color: var(--ring);
+}

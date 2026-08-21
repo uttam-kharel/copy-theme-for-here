@@ -1,0 +1,30 @@
+/* Stats bar. */
+
+.stats {
+    background: linear-gradient(120deg, var(--color-primary-700), var(--color-secondary-700));
+    color: #fff;
+}
+
+.stats__grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(2, 1fr);
+    padding-block: 3rem;
+
+    @media (width >= 64rem) {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.stats__value {
+    font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.625rem);
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.stats__label {
+    color: rgb(255 255 255 / 75%);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    margin-top: 0.25rem;
+}

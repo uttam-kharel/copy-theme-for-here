@@ -1,0 +1,26 @@
+/* Structural reset. Tailwind's preflight handles the baseline; this file only
+   adds project-wide behaviour that preflight intentionally leaves out. */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100dvh;
+}
+
+img,
+svg,
+video {
+    max-width: 100%;
+}
+
+::selection {
+    background-color: var(--color-primary-200);
+    color: var(--content-strong);
+}
+
+.dark ::selection {
+    background-color: var(--color-primary-800);
+    color: var(--content-strong);
+}

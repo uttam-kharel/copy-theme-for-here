@@ -1,0 +1,59 @@
+/* Modal & overlay primitives (used by x-ui.modal and the media picker). */
+
+@layer components {
+    .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        align-items: center;
+        display: flex;
+        justify-content: center;
+        overflow-y: auto;
+        padding: 1rem;
+        background-color: rgb(4 20 24 / 60%);
+        backdrop-filter: blur(4px);
+    }
+
+    .modal-panel {
+        background-color: var(--surface-raised);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-lift);
+        margin-block: auto;
+        max-height: calc(100dvh - 2rem);
+        width: 100%;
+        max-width: 34rem;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .modal-panel--wide {
+        max-width: 56rem;
+    }
+
+    .modal-panel__header {
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+    }
+
+    .modal-panel__title {
+        color: var(--content-strong);
+        font-size: 1.0625rem;
+        font-weight: 600;
+    }
+
+    .modal-panel__body {
+        overflow-y: auto;
+        padding: 1.25rem;
+    }
+
+    .modal-panel__footer {
+        border-top: 1px solid var(--line);
+        display: flex;
+        gap: 0.625rem;
+        justify-content: flex-end;
+        padding: 1rem 1.25rem;
+    }
+}

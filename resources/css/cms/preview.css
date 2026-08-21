@@ -1,0 +1,39 @@
+/* Live preview cards inside the CMS. */
+
+.preview-frame {
+    background-color: var(--surface-muted);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+}
+
+.preview-frame__bar {
+    align-items: center;
+    background-color: var(--surface-sunken);
+    border-bottom: 1px dashed var(--line-strong);
+    color: var(--content-muted);
+    display: flex;
+    font-size: 0.75rem;
+    font-weight: 600;
+    gap: 0.5rem;
+    letter-spacing: 0.06em;
+    padding: 0.5rem 0.875rem;
+    text-transform: uppercase;
+}
+
+.preview-frame__body {
+    background-color: var(--surface);
+    padding: 1.25rem;
+}
+
+.preview-heading {
+    color: var(--content-strong);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.preview-sub {
+    color: var(--content-muted);
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}

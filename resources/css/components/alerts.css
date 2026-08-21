@@ -1,0 +1,49 @@
+/* Feedback alerts & toasts. */
+
+@layer components {
+    .alert {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        border: 1px solid transparent;
+        border-radius: 0.75rem;
+        font-size: 0.9375rem;
+        padding: 0.875rem 1rem;
+    }
+
+    .alert--success {
+        background-color: #ecfdf5;
+        border-color: #a7f3d0;
+        color: #065f46;
+
+        .dark & {
+            background-color: #022c22;
+            border-color: #065f46;
+            color: #a7f3d0;
+        }
+    }
+
+    .alert--error {
+        background-color: #fef2f2;
+        border-color: #fecaca;
+        color: #991b1b;
+
+        .dark & {
+            background-color: #450a0a;
+            border-color: #7f1d1d;
+            color: #fecaca;
+        }
+    }
+
+    .alert--info {
+        background-color: #eff6ff;
+        border-color: #bfdbfe;
+        color: #1e40af;
+
+        .dark & {
+            background-color: #172554;
+            border-color: #1e40af;
+            color: #bfdbfe;
+        }
+    }
+}

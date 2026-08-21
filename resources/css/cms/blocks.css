@@ -1,0 +1,43 @@
+/* CMS block editor: repeatable item rows (stats, bullets, links). */
+
+.block-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.block-row {
+    align-items: center;
+    background-color: var(--surface-muted);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    padding: 0.75rem;
+
+    &:focus-within {
+        border-color: var(--color-primary-400);
+    }
+}
+
+.block-row__handle {
+    color: var(--content-muted);
+    cursor: grab;
+    padding: 0.25rem;
+}
+
+.block-row__field {
+    flex: 1;
+    min-width: 7rem;
+}
+
+.block-row__actions {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.block-add {
+    margin-top: 0.75rem;
+    width: 100%;
+}

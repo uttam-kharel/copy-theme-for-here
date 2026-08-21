@@ -1,0 +1,53 @@
+/* Admin data tables. */
+
+@layer components {
+    .table-wrap {
+        background-color: var(--surface-raised);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-card);
+        box-shadow: var(--shadow-card);
+        overflow-x: auto;
+    }
+
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.875rem;
+        text-align: start;
+    }
+
+    .table th {
+        border-bottom: 1px solid var(--line);
+        color: var(--content-muted);
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        padding: 0.875rem 1rem;
+        text-transform: uppercase;
+        white-space: nowrap;
+    }
+
+    .table td {
+        border-bottom: 1px solid var(--line);
+        color: var(--content);
+        padding: 0.875rem 1rem;
+        vertical-align: middle;
+    }
+
+    .table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .table tbody tr {
+        transition: background-color 120ms ease;
+
+        &:hover {
+            background-color: var(--surface-muted);
+        }
+    }
+
+    .table__title {
+        color: var(--content-strong);
+        font-weight: 600;
+    }
+}

@@ -1,0 +1,95 @@
+<div>
+<x-ui.section-heading eyebrow="Get in touch" title="We’re Here For You"
+    subtitle="Send us a message and our team will get back to you within one working day." />
+
+<div class="contact-page__grid mx-auto max-w-7xl px-4 pb-20 sm:px-6">
+    <div class="space-y-5">
+        <div class="card flex items-start gap-4 p-5">
+            <span class="contact-card__icon"><x-ui.icon name="phone" class="h-6 w-6" /></span>
+            <div>
+                <p class="text-sm font-semibold text-content-muted uppercase tracking-wide">Phone</p>
+                <a href="tel:{{ \App\Models\Setting::get('contact.phone') }}" class="font-medium text-content-strong hover:text-primary-700">
+                    {{ \App\Models\Setting::get('contact.phone') }}
+                </a>
+                <p class="mt-1 text-sm text-content-muted">Emergency: {{ \App\Models\Setting::get('contact.emergency') }}</p>
+            </div>
+        </div>
+
+        <div class="card flex items-start gap-4 p-5">
+            <span class="contact-card__icon"><x-ui.icon name="mail" class="h-6 w-6" /></span>
+            <div>
+                <p class="text-sm font-semibold text-content-muted uppercase tracking-wide">Email</p>
+                <a href="mailto:{{ \App\Models\Setting::get('contact.email') }}" class="font-medium text-content-strong hover:text-primary-700">
+                    {{ \App\Models\Setting::get('contact.email') }}
+                </a>
+            </div>
+        </div>
+
+        <div class="card flex items-start gap-4 p-5">
+            <span class="contact-card__icon"><x-ui.icon name="map-pin" class="h-6 w-6" /></span>
+            <div>
+                <p class="text-sm font-semibold text-content-muted uppercase tracking-wide">Address</p>
+                <p class="font-medium text-content-strong">{{ \App\Models\Setting::get('contact.address') }}</p>
+            </div>
+        </div>
+
+        <div class="card flex items-start gap-4 p-5">
+            <span class="contact-card__icon"><x-ui.icon name="clock" class="h-6 w-6" /></span>
+            <div>
+                <p class="text-sm font-semibold text-content-muted uppercase tracking-wide">OPD Hours</p>
+                <p class="font-medium text-content-strong">{{ \App\Models\Setting::get('contact.hours') }}</p>
+            </div>
+        </div>
+    </div>
+
+    <form wire:submit="submit" class="card space-y-5 p-6 sm:p-8" @class(['wire-loading' => false])>
+        @if ($sent)
+            <x-ui.alert variant="success">
+                Thank you! Your message has been received. Our team will contact you shortly.
+            </x-ui.alert>
+        @endif
+
+        <div class="grid gap-5 sm:grid-cols-2">
+            <div class="field">
+                <label class="field__label" for="name">Full Name *</label>
+                <input id="name" type="text" class="input" placeholder="Your name"
+                    wire:model="name" />
+                @error('name') <p class="field__error">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="email">Email *</label>
+                <input id="email" type="email" class="input" placeholder="you@example.com"
+                    wire:model="email" />
+                @error('email') <p class="field__error">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="phone">Phone</label>
+                <input id="phone" type="tel" class="input" placeholder="+91 …"
+                    wire:model="phone" />
+                @error('phone') <p class="field__error">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="subject">Subject</label>
+                <input id="subject" type="text" class="input" placeholder="Appointment enquiry"
+                    wire:model="subject" />
+                @error('subject') <p class="field__error">{{ $message }}</p> @enderror
+            </div>
+        </div>
+
+        <div class="field">
+            <label class="field__label" for="message">Message *</label>
+            <textarea id="message" rows="5" class="textarea" placeholder="How can we help?"
+                wire:model="message"></textarea>
+            @error('message') <p class="field__error">{{ $message }}</p> @enderror
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--lg w-full sm:w-auto">
+            Send Message
+            <x-ui.icon name="arrow-right" class="h-4.5 w-4.5" />
+        </button>
+    </form>
+</div>
+</div>

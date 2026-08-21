@@ -1,0 +1,59 @@
+/* Status & label badges. */
+
+@layer components {
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        border-radius: 9999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        padding: 0.25rem 0.75rem;
+    }
+
+    .badge--primary {
+        background-color: var(--color-primary-50);
+        color: var(--color-primary-700);
+
+        .dark & {
+            background-color: var(--color-primary-950);
+            color: var(--color-primary-300);
+        }
+    }
+
+    .badge--success {
+        background-color: #ecfdf5;
+        color: #047857;
+
+        .dark & {
+            background-color: #022c22;
+            color: #34d399;
+        }
+    }
+
+    .badge--warning {
+        background-color: #fffbeb;
+        color: #b45309;
+
+        .dark & {
+            background-color: #451a03;
+            color: #fbbf24;
+        }
+    }
+
+    .badge--danger {
+        background-color: #fef2f2;
+        color: #b91c1c;
+
+        .dark & {
+            background-color: #450a0a;
+            color: #f87171;
+        }
+    }
+
+    .badge--muted {
+        background-color: var(--surface-sunken);
+        color: var(--content-muted);
+    }
+}

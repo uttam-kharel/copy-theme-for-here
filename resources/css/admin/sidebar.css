@@ -1,0 +1,123 @@
+/* Admin sidebar navigation. */
+
+.sidebar {
+    background-color: var(--color-primary-950);
+    color: #cbd5d3;
+    display: none;
+    flex-direction: column;
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+
+    @media (width >= 64rem) {
+        display: flex;
+    }
+}
+
+.sidebar--open {
+    display: flex;
+    position: fixed;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: 17rem;
+    z-index: 70;
+}
+
+.sidebar__brand {
+    align-items: center;
+    border-bottom: 1px solid rgb(255 255 255 / 8%);
+    display: flex;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+}
+
+.sidebar__brand-mark {
+    align-items: center;
+    background: linear-gradient(135deg, var(--color-primary-400), var(--color-secondary-500));
+    border-radius: 0.625rem;
+    color: #fff;
+    display: inline-flex;
+    font-weight: 700;
+    height: 2.25rem;
+    justify-content: center;
+    width: 2.25rem;
+}
+
+.sidebar__brand-name {
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.sidebar__section {
+    padding: 1rem 0.875rem;
+    overflow-y: auto;
+}
+
+.sidebar__label {
+    color: rgb(255 255 255 / 40%);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.5rem;
+    padding-inline: 0.75rem;
+    text-transform: uppercase;
+}
+
+.sidebar__link {
+    align-items: center;
+    border-radius: 0.625rem;
+    display: flex;
+    font-size: 0.875rem;
+    font-weight: 500;
+    gap: 0.75rem;
+    margin-bottom: 0.125rem;
+    padding: 0.5625rem 0.75rem;
+    transition:
+        background-color 150ms ease,
+        color 150ms ease;
+
+    &:hover {
+        background-color: rgb(255 255 255 / 6%);
+        color: #fff;
+    }
+
+    &.is-active {
+        background-color: var(--color-primary-600);
+        color: #fff;
+    }
+}
+
+.sidebar__badge {
+    background-color: var(--color-accent-500);
+    border-radius: 9999px;
+    color: #451a03;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    margin-left: auto;
+    min-width: 1.25rem;
+    padding: 0.0625rem 0.375rem;
+    text-align: center;
+}
+
+.sidebar__footer {
+    border-top: 1px solid rgb(255 255 255 / 8%);
+    padding: 1rem 1.5rem;
+}
+
+.sidebar-backdrop {
+    background-color: rgb(4 20 24 / 55%);
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+}
+
+.sidebar-backdrop--visible {
+    display: block;
+
+    @media (width >= 64rem) {
+        display: none;
+    }
+}

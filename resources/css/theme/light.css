@@ -1,0 +1,17 @@
+/* Semantic surface & content variables — light theme (default). */
+
+:root {
+    color-scheme: light;
+
+    --surface: #fff;
+    --surface-muted: #f4f8f7;
+    --surface-sunken: #eaf2f0;
+    --surface-raised: #fff;
+    --content-strong: #0b2027;
+    --content: #24444c;
+    --content-muted: #557078;
+    --content-inverted: #fff;
+    --line: #dbe8e5;
+    --line-strong: #bfd8d3;
+    --ring: rgb(14 124 123 / 45%);
+}

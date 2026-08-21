@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-label="Hospital care illustration">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d9f2f0"/>
+            <stop offset="1" stop-color="#c0dced"/>
+        </linearGradient>
+        <linearGradient id="cross" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#269c93"/>
+            <stop offset="1" stop-color="#046095"/>
+        </linearGradient>
+    </defs>
+    <rect width="640" height="480" fill="url(#bg)"/>
+    <circle cx="520" cy="90" r="140" fill="#ffffff" opacity="0.35"/>
+    <circle cx="90" cy="400" r="110" fill="#ffffff" opacity="0.3"/>
+    <g opacity="0.5" stroke="#0e7c7b" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M60 120h24M72 108v24"/>
+        <path d="M560 330h20M570 320v20"/>
+        <path d="M150 60h16M158 52v16"/>
+    </g>
+    <g transform="translate(200 130)">
+        <rect width="240" height="220" rx="18" fill="#ffffff"/>
+        <rect x="28" y="28" width="184" height="164" rx="10" fill="#f0faf9"/>
+        <path d="M96 78h48v34h34v48h-34v34H96v-34H62v-48h34z" fill="url(#cross)"/>
+        <path d="M28 192c30-26 60-38 92-38s62 12 92 38" fill="none" stroke="#0e7c7b" stroke-width="6" stroke-linecap="round" opacity="0.25"/>
+    </g>
+    <g transform="translate(430 250)" fill="#046095">
+        <circle cx="0" cy="0" r="14" opacity="0.9"/>
+        <circle cx="46" cy="-22" r="8" opacity="0.55"/>
+        <circle cx="58" cy="26" r="11" opacity="0.7"/>
+    </g>
+</svg>

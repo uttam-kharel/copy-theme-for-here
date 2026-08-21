@@ -1,0 +1,17 @@
+/* Semantic surface & content variables — dark theme (html.dark). */
+
+.dark {
+    color-scheme: dark;
+
+    --surface: #0c171a;
+    --surface-muted: #102125;
+    --surface-sunken: #0a1214;
+    --surface-raised: #14262a;
+    --content-strong: #f2f8f7;
+    --content: #cfe0dd;
+    --content-muted: #8fa8a4;
+    --content-inverted: #06110f;
+    --line: #1e373b;
+    --line-strong: #2c4d51;
+    --ring: rgb(77 184 176 / 55%);
+}

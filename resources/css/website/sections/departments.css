@@ -1,0 +1,58 @@
+/* Departments card grid. */
+
+.departments-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 3rem;
+
+    @media (width >= 40rem) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (width >= 64rem) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.department-card {
+    display: block;
+    padding: 1.75rem 1.5rem;
+}
+
+.department-card__icon {
+    align-items: center;
+    background-color: var(--color-primary-50);
+    border-radius: 1rem;
+    color: var(--color-primary-600);
+    display: inline-flex;
+    height: 3.25rem;
+    justify-content: center;
+    transition:
+        background-color 200ms ease,
+        color 200ms ease,
+        transform 200ms ease;
+    width: 3.25rem;
+
+    .dark & {
+        background-color: var(--color-primary-950);
+        color: var(--color-primary-300);
+    }
+}
+
+.department-card:hover .department-card__icon {
+    background-color: var(--color-primary-600);
+    color: #fff;
+    transform: scale(1.06);
+}
+
+.department-card__name {
+    color: var(--content-strong);
+    font-size: 1.125rem;
+    margin-top: 1.125rem;
+}
+
+.department-card__tagline {
+    color: var(--content-muted);
+    font-size: 0.9375rem;
+    margin-top: 0.375rem;
+}

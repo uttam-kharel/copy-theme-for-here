@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-label="About hospital illustration">
+    <defs>
+        <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#dcecf5"/>
+            <stop offset="1" stop-color="#b3e5e1"/>
+        </linearGradient>
+    </defs>
+    <rect width="640" height="520" fill="url(#abg)"/>
+    <circle cx="100" cy="100" r="130" fill="#ffffff" opacity="0.35"/>
+    <circle cx="560" cy="440" r="120" fill="#ffffff" opacity="0.3"/>
+    <g transform="translate(120 110)">
+        <rect width="180" height="300" rx="14" fill="#ffffff"/>
+        <rect x="20" y="24" width="140" height="10" rx="5" fill="#82d2cc"/>
+        <rect x="20" y="52" width="100" height="10" rx="5" fill="#c0dced"/>
+        <rect x="20" y="80" width="120" height="10" rx="5" fill="#c0dced"/>
+        <rect x="20" y="120" width="140" height="70" rx="8" fill="#f0faf9"/>
+        <path d="M74 138h32v22h22v32h-22v22H74v-22H52v-32h22z" fill="#0e7c7b" opacity="0.85"/>
+        <rect x="20" y="210" width="90" height="10" rx="5" fill="#c0dced"/>
+        <rect x="20" y="238" width="120" height="10" rx="5" fill="#c0dced"/>
+    </g>
+    <g transform="translate(340 160)">
+        <rect width="180" height="180" rx="90" fill="#ffffff"/>
+        <path d="M90 132c-26-18-44-34-44-56a24 24 0 0 1 44-13 24 24 0 0 1 44 13c0 22-18 38-44 56z" fill="#dc2626" opacity="0.85"/>
+        <path d="M46 84h88" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+    </g>
+    <g transform="translate(360 380)" fill="#046095">
+        <circle cx="0" cy="0" r="12" opacity="0.8"/>
+        <circle cx="42" cy="-18" r="7" opacity="0.5"/>
+        <circle cx="50" cy="22" r="9" opacity="0.65"/>
+    </g>
+</svg>

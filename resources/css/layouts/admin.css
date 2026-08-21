@@ -1,0 +1,45 @@
+/* Admin application shell: fixed sidebar + fluid main column. */
+
+.admin-shell {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100dvh;
+
+    @media (width >= 64rem) {
+        grid-template-columns: 16rem 1fr;
+    }
+}
+
+.admin-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.admin-content {
+    flex: 1;
+    padding: 1.5rem;
+
+    @media (width >= 48rem) {
+        padding: 2rem;
+    }
+}
+
+.admin-page-header {
+    align-items: flex-end;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+}
+
+.admin-page-header__title {
+    font-size: 1.5rem;
+}
+
+.admin-page-header__subtitle {
+    color: var(--content-muted);
+    font-size: 0.9375rem;
+    margin-top: 0.25rem;
+}
