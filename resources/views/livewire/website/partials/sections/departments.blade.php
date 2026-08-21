@@ -8,7 +8,7 @@
 
         <div class="departments-grid">
             @foreach ($departments as $department)
-                <a href="{{ route('departments') }}" class="card card--interactive department-card">
+                <a href="{{ route('departments.show', $department) }}" class="card card--interactive department-card">
                     <span class="department-card__icon">
                         <x-ui.icon :name="$department->icon" class="h-7 w-7" />
                     </span>
@@ -18,9 +18,12 @@
             @endforeach
         </div>
 
+        @php
+            $viewAll = $section->content('view_all', ['label' => 'View All Departments', 'url' => '/departments']);
+        @endphp
         <div class="mt-10 text-center">
-            <a href="{{ route('departments') }}" class="btn btn--outline">
-                View All Departments
+            <a href="{{ url($viewAll['url']) }}" class="btn btn--outline">
+                {{ $viewAll['label'] }}
                 <x-ui.icon name="arrow-right" class="h-4 w-4" />
             </a>
         </div>

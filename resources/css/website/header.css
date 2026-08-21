@@ -34,6 +34,21 @@
     }
 }
 
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: box-shadow 200ms ease;
+}
+
+.site-header--scrolled {
+    box-shadow: 0 4px 24px -4px rgb(0 0 0 / 8%);
+
+    .dark & {
+        box-shadow: 0 4px 24px -4px rgb(0 0 0 / 40%);
+    }
+}
+
 .navbar {
     background-color: var(--surface);
     border-bottom: 1px solid var(--line);
@@ -95,10 +110,13 @@
 }
 
 .nav-links__link {
+    align-items: center;
     border-radius: 0.625rem;
     color: var(--content);
+    display: inline-flex;
     font-size: 0.9375rem;
     font-weight: 500;
+    gap: 0.375rem;
     padding: 0.5rem 0.875rem;
     transition:
         color 150ms ease,
@@ -140,13 +158,97 @@
 }
 
 .mobile-drawer__link {
+    align-items: center;
     border-radius: 0.625rem;
     color: var(--content-strong);
+    display: flex;
     font-weight: 500;
+    gap: 0.5rem;
     padding: 0.6875rem 0.875rem;
+
+    svg {
+        color: var(--color-primary-400);
+        flex-shrink: 0;
+    }
 
     &:hover,
     &.is-active {
         background-color: var(--surface-muted);
+    }
+}
+
+.mobile-drawer__toggle {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.mobile-drawer__children {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-left: 1rem;
+}
+
+.mobile-drawer__child {
+    font-size: 0.875rem;
+    padding: 0.5rem 0.875rem;
+}
+
+/* Desktop dropdown */
+
+.nav-dropdown {
+    position: relative;
+}
+
+.nav-dropdown__trigger {
+    align-items: center;
+    cursor: pointer;
+    display: inline-flex;
+    gap: 0.375rem;
+}
+
+.nav-dropdown__menu {
+    background-color: var(--surface-raised);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    box-shadow: var(--shadow-lift);
+    min-width: 13rem;
+    padding: 0.5rem;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 60;
+}
+
+.nav-dropdown__item {
+    align-items: center;
+    border-radius: 0.5rem;
+    color: var(--content);
+    display: flex;
+    font-size: 0.875rem;
+    font-weight: 500;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    transition:
+        color 150ms ease,
+        background-color 150ms ease;
+    white-space: nowrap;
+
+    &:hover {
+        background-color: var(--surface-muted);
+        color: var(--content-strong);
+    }
+
+    &.is-active {
+        background-color: var(--color-primary-50);
+        color: var(--color-primary-700);
+
+        .dark & {
+            background-color: var(--color-primary-950);
+            color: var(--color-primary-300);
+        }
     }
 }

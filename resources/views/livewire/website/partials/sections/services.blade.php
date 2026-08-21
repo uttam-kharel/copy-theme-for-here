@@ -18,9 +18,12 @@
             @endforeach
         </div>
 
+        @php
+            $viewAll = $section->content('view_all', ['label' => 'View All Services', 'url' => '/services']);
+        @endphp
         <div class="mt-10 text-center">
-            <a href="{{ route('services') }}" class="btn btn--outline">
-                View All Services
+            <a href="{{ url($viewAll['url']) }}" class="btn btn--outline">
+                {{ $viewAll['label'] }}
                 <x-ui.icon name="arrow-right" class="h-4 w-4" />
             </a>
         </div>

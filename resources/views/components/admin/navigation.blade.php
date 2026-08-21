@@ -21,6 +21,10 @@
             <x-ui.icon name="briefcase" class="h-4 w-4" />
             Departments
         </a>
+        <a href="{{ route('admin.navigations.index') }}" class="sidebar__link {{ request()->routeIs('admin.navigations.*') ? 'is-active' : '' }}">
+            <x-ui.icon name="layers" class="h-4 w-4" />
+            Navigation
+        </a>
         <a href="{{ route('admin.services.index') }}" class="sidebar__link {{ request()->routeIs('admin.services.*') ? 'is-active' : '' }}">
             <x-ui.icon name="clipboard-check" class="h-4 w-4" />
             Services

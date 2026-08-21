@@ -3,19 +3,25 @@
 use App\Http\Controllers\Admin\LoginController;
 use App\Livewire\Admin\Departments\Create;
 use App\Livewire\Admin\Departments\Edit;
+use App\Livewire\Admin\Navigations\Create as NavigationCreate;
+use App\Livewire\Admin\Navigations\Edit as NavigationEdit;
 use App\Livewire\Cms\PageBuilder;
 use App\Livewire\Website\Blog\Index;
 use App\Livewire\Website\Blog\Show;
 use App\Livewire\Website\Contact;
 use App\Livewire\Website\Departments;
+use App\Livewire\Website\DepartmentShow;
 use App\Livewire\Website\Doctors;
+use App\Livewire\Website\DoctorShow;
 use App\Livewire\Website\Home;
 use App\Livewire\Website\Services;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', Home::class)->name('home');
 Route::get('/doctors', Doctors::class)->name('doctors');
+Route::get('/doctors/{doctor}', DoctorShow::class)->name('doctors.show');
 Route::get('/departments', Departments::class)->name('departments');
+Route::get('/departments/{department:slug}', DepartmentShow::class)->name('departments.show');
 Route::get('/services', Services::class)->name('services');
 Route::get('/blog', Index::class)->name('blog.index');
 Route::get('/blog/{post:slug}', Show::class)->name('blog.show');
@@ -41,6 +47,10 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/departments', App\Livewire\Admin\Departments\Index::class)->name('departments.index');
     Route::get('/departments/create', Create::class)->name('departments.create');
     Route::get('/departments/{record}/edit', Edit::class)->name('departments.edit');
+
+    Route::get('/navigations', App\Livewire\Admin\Navigations\Index::class)->name('navigations.index');
+    Route::get('/navigations/create', NavigationCreate::class)->name('navigations.create');
+    Route::get('/navigations/{record}/edit', NavigationEdit::class)->name('navigations.edit');
 
     Route::get('/services', App\Livewire\Admin\Services\Index::class)->name('services.index');
     Route::get('/services/create', App\Livewire\Admin\Services\Create::class)->name('services.create');

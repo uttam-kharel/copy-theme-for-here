@@ -1,6 +1,6 @@
 @props(['title' => null])
 
-<header>
+<header x-data="{ scrolled: false }" x-init="window.addEventListener('scroll', () => { scrolled = window.scrollY > 10 })" class="site-header" :class="scrolled && 'site-header--scrolled'">
     {{-- Utility topbar --}}
     <div class="topbar-utility">
         <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6">
@@ -24,7 +24,7 @@
     </div>
 
     {{-- Main navigation --}}
-    <nav class="navbar" aria-label="Main navigation">
+    <nav class="navbar" aria-label="Main navigation" x-data="{ mobileOpen: false }" :class="scrolled && 'navbar--scrolled'">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="navbar__inner">
                 <a href="{{ route('home') }}" class="brand">
@@ -46,41 +46,72 @@
                         <x-ui.icon name="moon" class="h-5 w-5 dark:hidden" />
                     </button>
                     <a href="{{ route('contact') }}" class="btn btn--primary hidden sm:inline-flex">
-                        Book Appointment
+                        {{ \App\Models\Setting::get('header.cta_label', 'Book Appointment') }}
                     </a>
                     <button type="button"
-                        x-data="{ open: false }"
-                        x-on:click="open = !open"
+                        x-on:click="mobileOpen = !mobileOpen"
                         class="btn btn--outline btn--icon lg:hidden"
                         aria-label="Toggle menu"
-                        x-bind:aria-expanded="open">
-                        <x-ui.icon name="menu" x-show="!open" class="h-5 w-5" />
-                        <x-ui.icon name="x" x-cloak x-show="open" class="h-5 w-5" />
+                        x-bind:aria-expanded="mobileOpen">
+                        <x-ui.icon name="menu" x-show="!mobileOpen" class="h-5 w-5" />
+                        <x-ui.icon name="x" x-cloak x-show="mobileOpen" class="h-5 w-5" />
                     </button>
                 </div>
             </div>
         </div>
 
         <div
-            x-data="{ open: false }"
-            x-on:click.outside="open = false"
-            x-bind:class="open ? '' : 'hidden'"
-            class="lg:!flex hidden border-t border-line bg-surface-raised lg:border-t-0 lg:bg-transparent">
+            x-show="mobileOpen" x-cloak
+            x-on:click.outside="mobileOpen = false"
+            class="lg:!flex border-t border-line bg-surface-raised lg:border-t-0 lg:bg-transparent">
             <div class="mobile-drawer mx-auto w-full max-w-7xl px-0 sm:px-6">
-                @foreach ([
-                    'Home' => 'home',
-                    'Departments' => 'departments',
-                    'Services' => 'services',
-                    'Doctors' => 'doctors',
-                    'Blog' => 'blog.index',
-                    'Contact' => 'contact',
-                ] as $label => $route)
-                    <a href="{{ route($route) }}"
-                        class="mobile-drawer__link {{ request()->routeIs($route) || ($route === 'home' && request()->routeIs('index')) ? 'is-active' : '' }}">
-                        {{ $label }}
-                    </a>
+                @php
+                    $mobileItems = \App\Models\Navigation::query()
+                        ->visible()
+                        ->topLevel()
+                        ->forPosition('header')
+                        ->ordered()
+                        ->with(['children' => fn ($q) => $q->visible()->ordered()])
+                        ->get();
+                @endphp
+
+                @foreach ($mobileItems as $item)
+                    @if ($item->children->isEmpty())
+                        <a href="{{ $item->resolvedUrl() }}"
+                            class="mobile-drawer__link {{ request()->routeIs($item->route ?? '__none__') ? 'is-active' : '' }}">
+                            @if ($item->icon)
+                                <x-ui.icon :name="$item->icon" class="h-4 w-4" />
+                            @endif
+                            {{ $item->label }}
+                        </a>
+                    @else
+                        <div x-data="{ open: false }" class="mobile-drawer__group">
+                            <button type="button" x-on:click="open = !open"
+                                class="mobile-drawer__link mobile-drawer__toggle">
+                                @if ($item->icon)
+                                    <x-ui.icon :name="$item->icon" class="h-4 w-4" />
+                                @endif
+                                {{ $item->label }}
+                                <x-ui.icon name="chevron-down" class="h-4 w-4 ml-auto transition-transform"
+                                    x-bind:class="open && 'rotate-180'" />
+                            </button>
+                            <div x-show="open" x-cloak class="mobile-drawer__children">
+                                @foreach ($item->children as $child)
+                                    <a href="{{ $child->resolvedUrl() }}"
+                                        class="mobile-drawer__link mobile-drawer__child {{ request()->routeIs($child->route ?? '__none__') ? 'is-active' : '' }}">
+                                        @if ($child->icon)
+                                            <x-ui.icon :name="$child->icon" class="h-4 w-4" />
+                                        @endif
+                                        {{ $child->label }}
+                                    </a>
+                                @endforeach
+                            </div>
+                        </div>
+                    @endif
                 @endforeach
-                <a href="{{ route('contact') }}" class="btn btn--primary mt-3 sm:hidden">Book Appointment</a>
+                <a href="{{ route('contact') }}" class="btn btn--primary mt-3 sm:hidden">
+                    {{ \App\Models\Setting::get('header.cta_label', 'Book Appointment') }}
+                </a>
             </div>
         </div>
     </nav>

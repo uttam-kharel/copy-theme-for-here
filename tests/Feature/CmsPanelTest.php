@@ -95,4 +95,41 @@ class CmsPanelTest extends TestCase
         $this->assertSame('By the numbers', $section->heading);
         $this->assertSame('40+', $section->content['items'][0]['value']);
     }
+
+    public function test_block_editor_saves_hero_image_url(): void
+    {
+        $this->actingAs($this->admin);
+
+        $section = PageSection::factory()->create([
+            'key' => 'hero',
+            'name' => 'Hero',
+            'content' => [],
+        ]);
+
+        Livewire::test(BlockEditor::class, ['section' => $section])
+            ->set('heading', 'Welcome')
+            ->set('currentImageUrl', '/images/custom-hero.jpg')
+            ->call('save');
+
+        $section->refresh();
+        $this->assertSame('/images/custom-hero.jpg', $section->content('image'));
+    }
+
+    public function test_block_editor_removes_hero_image(): void
+    {
+        $this->actingAs($this->admin);
+
+        $section = PageSection::factory()->create([
+            'key' => 'hero',
+            'name' => 'Hero',
+            'content' => ['image' => '/images/old.jpg'],
+        ]);
+
+        Livewire::test(BlockEditor::class, ['section' => $section])
+            ->call('removeSectionImage')
+            ->call('save');
+
+        $section->refresh();
+        $this->assertNull($section->content('image'));
+    }
 }

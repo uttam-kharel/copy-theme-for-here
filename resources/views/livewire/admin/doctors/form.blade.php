@@ -47,6 +47,41 @@
                 @error('form.qualification') <p class="field__error">{{ $message }}</p> @enderror
             </div>
 
+            <div class="field">
+                <label class="field__label" for="education">Education</label>
+                <textarea id="education" rows="2" class="textarea" wire:model="form.education"
+                    placeholder="e.g. Maulana Azad Medical College, New Delhi; Fellowship, Narayana Hrudayalaya"></textarea>
+                @error('form.education') <p class="field__error">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="experience_years">Years of Experience</label>
+                <input id="experience_years" type="number" class="input" wire:model="form.experience_years"
+                    placeholder="e.g. 15" min="0" max="60" />
+                @error('form.experience_years') <p class="field__error">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="opd_times">OPD Schedule</label>
+                <input id="opd_times" type="text" class="input" wire:model="form.opd_times"
+                    placeholder="e.g. Mon, Wed, Fri: 9:00 AM – 1:00 PM" />
+                @error('form.opd_times') <p class="field__error">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="languages">Languages</label>
+                <input id="languages" type="text" class="input" wire:model="form.languages"
+                    placeholder="e.g. English, Hindi" />
+                @error('form.languages') <p class="field__error">{{ $message }}</p> @enderror
+            </div>
+
+            <div class="field sm:col-span-2">
+                <label class="field__label" for="achievements">Achievements & Awards</label>
+                <textarea id="achievements" rows="2" class="textarea" wire:model="form.achievements"
+                    placeholder="Key achievements, publications, awards..."></textarea>
+                @error('form.achievements') <p class="field__error">{{ $message }}</p> @enderror
+            </div>
+
             <div class="field sm:col-span-2">
                 <label class="field__label" for="bio">Short Bio</label>
                 <textarea id="bio" rows="3" class="textarea" wire:model="form.bio"></textarea>

@@ -1,3 +1,21 @@
+@php
+    // Quick Links: items that appear in both header and footer
+    $footerQuickLinks = \App\Models\Navigation::query()
+        ->visible()
+        ->topLevel()
+        ->where('position', 'both')
+        ->ordered()
+        ->get();
+
+    // For Patients: footer-only items
+    $footerPatients = \App\Models\Navigation::query()
+        ->visible()
+        ->topLevel()
+        ->where('position', 'footer')
+        ->ordered()
+        ->get();
+@endphp
+
 <footer class="footer">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="footer__grid">
@@ -37,14 +55,13 @@
             <div>
                 <h3 class="footer__heading">Quick Links</h3>
                 <div class="footer__links">
-                    @foreach ([
-                        'Departments' => 'departments',
-                        'Services' => 'services',
-                        'Doctors' => 'doctors',
-                        'Blog' => 'blog.index',
-                        'Contact' => 'contact',
-                    ] as $label => $route)
-                        <a href="{{ route($route) }}" class="footer__link">{{ $label }}</a>
+                    @foreach ($footerQuickLinks as $link)
+                        <a href="{{ $link->resolvedUrl() }}" class="footer__link">
+                            @if ($link->icon)
+                                <x-ui.icon :name="$link->icon" class="h-4 w-4" />
+                            @endif
+                            {{ $link->label }}
+                        </a>
                     @endforeach
                 </div>
             </div>
@@ -52,10 +69,14 @@
             <div>
                 <h3 class="footer__heading">For Patients</h3>
                 <div class="footer__links">
-                    <a href="{{ route('contact') }}" class="footer__link">Book an Appointment</a>
-                    <a href="{{ route('services') }}" class="footer__link">Health Check-ups</a>
-                    <a href="{{ route('doctors') }}" class="footer__link">Find a Doctor</a>
-                    <a href="{{ route('blog.index') }}" class="footer__link">Health Blog</a>
+                    @foreach ($footerPatients as $link)
+                        <a href="{{ $link->resolvedUrl() }}" class="footer__link">
+                            @if ($link->icon)
+                                <x-ui.icon :name="$link->icon" class="h-4 w-4" />
+                            @endif
+                            {{ $link->label }}
+                        </a>
+                    @endforeach
                 </div>
             </div>
 

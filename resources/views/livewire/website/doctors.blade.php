@@ -22,7 +22,7 @@
     @else
         <div class="doctors-grid !mt-0">
             @foreach ($doctors as $doctor)
-                <article class="card card--interactive doctor-card">
+                <a href="{{ route('doctors.show', $doctor) }}" class="card card--interactive doctor-card">
                     <div class="doctor-card__photo">
                         @if ($doctor->photo)
                             <img src="{{ Storage::url($doctor->photo) }}" alt="{{ $doctor->name }}" loading="lazy" />
@@ -38,13 +38,22 @@
                         @if ($doctor->department)
                             <p class="mt-1 text-xs font-medium text-content-muted">{{ $doctor->department->name }}</p>
                         @endif
+                        @if ($doctor->experience_years)
+                            <p class="doctor-card__experience">{{ $doctor->experience_years }}+ years experience</p>
+                        @endif
                         @if ($doctor->qualification)
                             <p class="doctor-card__qualification">{{ $doctor->qualification }}</p>
                         @endif
                     </div>
-                </article>
+                </a>
             @endforeach
         </div>
+
+        @if ($doctors->hasPages())
+            <div class="mt-8 flex justify-center">
+                {{ $doctors->links() }}
+            </div>
+        @endif
     @endif
 </div>
 </div>

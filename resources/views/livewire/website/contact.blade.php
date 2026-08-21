@@ -1,6 +1,8 @@
 <div>
-<x-ui.section-heading eyebrow="Get in touch" title="We’re Here For You"
-    subtitle="Send us a message and our team will get back to you within one working day." />
+<x-ui.section-heading
+    eyebrow="{{ \App\Models\Setting::get('contact.page_eyebrow', 'Get in touch') }}"
+    title="{{ \App\Models\Setting::get('contact.page_title', 'We are Here For You') }}"
+    subtitle="{{ \App\Models\Setting::get('contact.page_subtitle', 'Send us a message and our team will get back to you within one working day.') }}" />
 
 <div class="contact-page__grid mx-auto max-w-7xl px-4 pb-20 sm:px-6">
     <div class="space-y-5">
@@ -45,7 +47,7 @@
     <form wire:submit="submit" class="card space-y-5 p-6 sm:p-8" @class(['wire-loading' => false])>
         @if ($sent)
             <x-ui.alert variant="success">
-                Thank you! Your message has been received. Our team will contact you shortly.
+                {{ \App\Models\Setting::get('contact.form_success', 'Thank you! Your message has been received. Our team will contact you shortly.') }}
             </x-ui.alert>
         @endif
 
@@ -66,7 +68,7 @@
 
             <div class="field">
                 <label class="field__label" for="phone">Phone</label>
-                <input id="phone" type="tel" class="input" placeholder="+91 …"
+                <input id="phone" type="tel" class="input" placeholder="+91 ..."
                     wire:model="phone" />
                 @error('phone') <p class="field__error">{{ $message }}</p> @enderror
             </div>
@@ -87,7 +89,7 @@
         </div>
 
         <button type="submit" class="btn btn--primary btn--lg w-full sm:w-auto">
-            Send Message
+            {{ \App\Models\Setting::get('contact.form_button', 'Send Message') }}
             <x-ui.icon name="arrow-right" class="h-4.5 w-4.5" />
         </button>
     </form>

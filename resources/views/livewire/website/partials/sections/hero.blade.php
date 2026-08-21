@@ -3,6 +3,14 @@
     $primaryCta = $section->content('primary_cta', ['label' => 'Book an Appointment', 'url' => '/contact']);
     $secondaryCta = $section->content('secondary_cta', ['label' => 'Explore Services', 'url' => '/services']);
     $highlights = $section->content('highlights', []);
+    $emergencyCard = $section->content('emergency_card', [
+        'label' => '24×7 Emergency',
+        'sub' => \App\Models\Setting::get('contact.emergency'),
+    ]);
+    $ratingCard = $section->content('rating_card', [
+        'title' => '4.9 / 5 Rating',
+        'sub' => '50,000+ happy patients',
+    ]);
 @endphp
 
 <section class="hero">
@@ -42,7 +50,7 @@
             </div>
 
             <div class="hero__media">
-                <img src="{{ \App\Models\Setting::get('images.hero') }}" alt="{{ \App\Models\Setting::get('site.name') }}"
+                <img src="{{ $section->content('image') ?? \App\Models\Setting::get('images.hero') }}" alt="{{ \App\Models\Setting::get('site.name') }}"
                     class="hero__image" width="640" height="480" />
 
                 <div class="hero__float-card hero__float-card--emergency">
@@ -50,8 +58,8 @@
                         <x-ui.icon name="ambulance" class="h-5 w-5" />
                     </span>
                     <span>
-                        <span class="block hero__float-title">24×7 Emergency</span>
-                        <span class="block hero__float-sub">{{ \App\Models\Setting::get('contact.emergency') }}</span>
+                        <span class="block hero__float-title">{{ $emergencyCard['label'] }}</span>
+                        <span class="block hero__float-sub">{{ $emergencyCard['sub'] }}</span>
                     </span>
                 </div>
 
@@ -60,8 +68,8 @@
                         <x-ui.icon name="star" class="h-5 w-5" />
                     </span>
                     <span>
-                        <span class="block hero__float-title">4.9 / 5 Rating</span>
-                        <span class="block hero__float-sub">50,000+ happy patients</span>
+                        <span class="block hero__float-title">{{ $ratingCard['title'] }}</span>
+                        <span class="block hero__float-sub">{{ $ratingCard['sub'] }}</span>
                     </span>
                 </div>
             </div>

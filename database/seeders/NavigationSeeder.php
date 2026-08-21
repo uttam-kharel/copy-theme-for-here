@@ -1,0 +1,102 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\Navigation;
+use Illuminate\Database\Seeder;
+
+class NavigationSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $headerItems = [
+            [
+                'label' => 'Home',
+                'route' => 'home',
+                'icon' => 'home',
+                'sort_order' => 1,
+                'position' => 'both',
+            ],
+            [
+                'label' => 'About Us',
+                'route' => null,
+                'url' => '#',
+                'icon' => 'info',
+                'sort_order' => 2,
+                'position' => 'header',
+                'children' => [
+                    ['label' => 'About Our Hospital', 'route' => 'home', 'icon' => 'info', 'sort_order' => 1],
+                    ['label' => 'Our Team', 'route' => 'doctors', 'icon' => 'users', 'sort_order' => 2],
+                    ['label' => 'Our Departments', 'route' => 'departments', 'icon' => 'layers', 'sort_order' => 3],
+                ],
+            ],
+            [
+                'label' => 'Departments',
+                'route' => 'departments',
+                'icon' => 'layers',
+                'sort_order' => 3,
+                'position' => 'both',
+            ],
+            [
+                'label' => 'Services',
+                'route' => 'services',
+                'icon' => 'clipboard-check',
+                'sort_order' => 4,
+                'position' => 'both',
+            ],
+            [
+                'label' => 'Doctors',
+                'route' => 'doctors',
+                'icon' => 'stethoscope',
+                'sort_order' => 5,
+                'position' => 'both',
+            ],
+            [
+                'label' => 'Blog',
+                'route' => 'blog.index',
+                'icon' => 'newspaper',
+                'sort_order' => 6,
+                'position' => 'both',
+            ],
+            [
+                'label' => 'Contact',
+                'route' => 'contact',
+                'icon' => 'mail',
+                'sort_order' => 7,
+                'position' => 'both',
+            ],
+        ];
+
+        foreach ($headerItems as $item) {
+            $children = $item['children'] ?? [];
+            unset($item['children']);
+
+            $parent = Navigation::updateOrCreate(
+                ['label' => $item['label']],
+                [...$item, 'is_visible' => true],
+            );
+
+            foreach ($children as $child) {
+                Navigation::updateOrCreate(
+                    ['label' => $child['label'], 'parent_id' => $parent->id],
+                    [...$child, 'is_visible' => true, 'parent_id' => $parent->id, 'position' => 'header'],
+                );
+            }
+        }
+
+        // Footer-only items (not in header)
+        $footerItems = [
+            ['label' => 'Book an Appointment', 'route' => 'contact', 'icon' => 'calendar', 'sort_order' => 1],
+            ['label' => 'Health Check-ups', 'route' => 'services', 'icon' => 'clipboard-check', 'sort_order' => 2],
+            ['label' => 'Find a Doctor', 'route' => 'doctors', 'icon' => 'stethoscope', 'sort_order' => 3],
+            ['label' => 'Health Blog', 'route' => 'blog.index', 'icon' => 'newspaper', 'sort_order' => 4],
+        ];
+
+        foreach ($footerItems as $item) {
+            Navigation::updateOrCreate(
+                ['label' => $item['label'], 'position' => 'footer'],
+                [...$item, 'is_visible' => true, 'position' => 'footer'],
+            );
+        }
+    }
+}

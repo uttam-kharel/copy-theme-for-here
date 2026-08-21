@@ -1,13 +1,14 @@
 @php
     $bullets = $section->content('bullets', []);
     $badge = $section->content('badge', ['value' => '25+', 'label' => 'Years of Excellence']);
+    $cta = $section->content('cta', ['label' => 'Book an Appointment', 'url' => '/contact']);
 @endphp
 
 <section class="section">
     <div class="mx-auto max-w-7xl px-4 sm:px-6">
         <div class="about__grid">
             <div class="about__media">
-                <img src="{{ \App\Models\Setting::get('images.about') }}" alt="About {{ \App\Models\Setting::get('site.name') }}"
+                <img src="{{ $section->content('image') ?? \App\Models\Setting::get('images.about') }}" alt="About {{ \App\Models\Setting::get('site.name') }}"
                     class="about__image" width="640" height="520" loading="lazy" />
                 <div class="about__badge">
                     <p class="about__badge-value">{{ $badge['value'] }}</p>
@@ -29,8 +30,8 @@
                     @endforeach
                 </ul>
 
-                <a href="{{ route('contact') }}" class="btn btn--primary mt-8">
-                    Book an Appointment
+                <a href="{{ url($cta['url']) }}" class="btn btn--primary mt-8">
+                    {{ $cta['label'] }}
                     <x-ui.icon name="arrow-right" class="h-4.5 w-4.5" />
                 </a>
             </div>

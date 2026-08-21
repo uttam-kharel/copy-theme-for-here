@@ -3,10 +3,16 @@
 namespace App\Livewire\Cms;
 
 use App\Models\PageSection;
+use App\Models\Setting;
+use App\Services\MediaUploader;
+use Illuminate\Http\UploadedFile;
 use Livewire\Component;
+use Livewire\WithFileUploads;
 
 class BlockEditor extends Component
 {
+    use WithFileUploads;
+
     public PageSection $section;
 
     public string $heading = '';
@@ -15,8 +21,24 @@ class BlockEditor extends Component
 
     public string $body = '';
 
+    /** @var mixed */
+    public $sectionImage = null;
+
+    public ?string $currentImageUrl = null;
+
+    public ?string $imageContentKey = null;
+
     /** Section-specific repeatable blocks (stats items, bullets, links…). */
     public array $blocks = [];
+
+    protected function imageSettingKey(): ?string
+    {
+        return match ($this->section->key) {
+            'hero' => 'images.hero',
+            'about' => 'images.about',
+            default => null,
+        };
+    }
 
     public function mount(PageSection $section): void
     {
@@ -25,6 +47,16 @@ class BlockEditor extends Component
         $this->heading = (string) ($section->heading ?? '');
         $this->subheading = (string) ($section->subheading ?? '');
         $this->body = (string) ($section->body ?? '');
+
+        $this->imageContentKey = match ($section->key) {
+            'hero', 'about' => 'image',
+            default => null,
+        };
+
+        if ($this->imageContentKey) {
+            $this->currentImageUrl = $this->section->content($this->imageContentKey)
+                ?? ($this->imageSettingKey() ? Setting::get($this->imageSettingKey()) : null);
+        }
 
         $this->loadBlocks();
     }
@@ -84,6 +116,24 @@ class BlockEditor extends Component
         $this->blocks = array_values($this->blocks);
     }
 
+    public function updatedSectionImage(): void
+    {
+        $this->validate([
+            'sectionImage' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ]);
+
+        if ($this->sectionImage instanceof UploadedFile) {
+            $item = app(MediaUploader::class)->handle($this->sectionImage, 'sections');
+            $this->currentImageUrl = $item->url();
+        }
+    }
+
+    public function removeSectionImage(): void
+    {
+        $this->currentImageUrl = null;
+        $this->sectionImage = null;
+    }
+
     public function save(): void
     {
         $content = $this->section->content ?? [];
@@ -96,6 +146,10 @@ class BlockEditor extends Component
             if ($this->section->key === 'about' && isset($content['badge']) && isset($content['bullets'])) {
                 // keep badge intact
             }
+        }
+
+        if ($this->imageContentKey) {
+            $content[$this->imageContentKey] = $this->currentImageUrl;
         }
 
         $this->section->update([

@@ -6,30 +6,31 @@
             <p class="section-head__subtitle">{{ $section->body }}</p>
         </div>
 
+        @php
+            $cards = $section->content('cards', [
+                ['icon' => 'phone', 'label' => 'Call Us', 'value' => \App\Models\Setting::get('contact.phone'), 'link' => 'tel:' . \App\Models\Setting::get('contact.phone')],
+                ['icon' => 'mail', 'label' => 'Email', 'value' => \App\Models\Setting::get('contact.email'), 'link' => 'mailto:' . \App\Models\Setting::get('contact.email')],
+                ['icon' => 'map-pin', 'label' => 'Visit Us', 'value' => \App\Models\Setting::get('contact.address')],
+                ['icon' => 'clock', 'label' => 'OPD Hours', 'value' => \App\Models\Setting::get('contact.hours')],
+            ]);
+        @endphp
+
         <div class="contact-grid">
-            <a href="tel:{{ \App\Models\Setting::get('contact.phone') }}" class="card card--interactive contact-card">
-                <span class="contact-card__icon"><x-ui.icon name="phone" class="h-6 w-6" /></span>
-                <span class="contact-card__label">Call Us</span>
-                <span class="contact-card__value">{{ \App\Models\Setting::get('contact.phone') }}</span>
-            </a>
-
-            <a href="mailto:{{ \App\Models\Setting::get('contact.email') }}" class="card card--interactive contact-card">
-                <span class="contact-card__icon"><x-ui.icon name="mail" class="h-6 w-6" /></span>
-                <span class="contact-card__label">Email</span>
-                <span class="contact-card__value">{{ \App\Models\Setting::get('contact.email') }}</span>
-            </a>
-
-            <div class="card contact-card">
-                <span class="contact-card__icon"><x-ui.icon name="map-pin" class="h-6 w-6" /></span>
-                <span class="contact-card__label">Visit Us</span>
-                <span class="contact-card__value">{{ \App\Models\Setting::get('contact.address') }}</span>
-            </div>
-
-            <div class="card contact-card">
-                <span class="contact-card__icon"><x-ui.icon name="clock" class="h-6 w-6" /></span>
-                <span class="contact-card__label">OPD Hours</span>
-                <span class="contact-card__value">{{ \App\Models\Setting::get('contact.hours') }}</span>
-            </div>
+            @foreach ($cards as $card)
+                @if ($card['link'] ?? null)
+                    <a href="{{ $card['link'] }}" class="card card--interactive contact-card">
+                        <span class="contact-card__icon"><x-ui.icon :name="$card['icon']" class="h-6 w-6" /></span>
+                        <span class="contact-card__label">{{ $card['label'] }}</span>
+                        <span class="contact-card__value">{{ $card['value'] }}</span>
+                    </a>
+                @else
+                    <div class="card contact-card">
+                        <span class="contact-card__icon"><x-ui.icon :name="$card['icon']" class="h-6 w-6" /></span>
+                        <span class="contact-card__label">{{ $card['label'] }}</span>
+                        <span class="contact-card__value">{{ $card['value'] }}</span>
+                    </div>
+                @endif
+            @endforeach
         </div>
     </div>
 </section>

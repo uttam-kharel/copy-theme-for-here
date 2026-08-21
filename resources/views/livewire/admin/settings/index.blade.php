@@ -36,6 +36,17 @@
                 <livewire:cms.media-picker setting-key="images.hero" label="Hero Image" :key="'picker-hero'" />
                 <livewire:cms.media-picker setting-key="images.about" label="About Image" :key="'picker-about'" />
             </div>
+
+            <div class="mt-6 border-t border-line pt-6">
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div class="field">
+                        <label class="field__label" for="header-cta">Header CTA Button Text</label>
+                        <input id="header-cta" type="text" class="input" wire:model="settings.header.cta_label"
+                            placeholder="Book Appointment" />
+                        @error('settings.header.cta_label') <p class="field__error">{{ $message }}</p> @enderror
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section class="card p-6">
@@ -66,6 +77,42 @@
                     <textarea id="contact-address" rows="2" class="textarea !min-h-0"
                         wire:model="settings.contact.address"></textarea>
                     @error('settings.contact.address') <p class="field__error">{{ $message }}</p> @enderror
+                </div>
+            </div>
+
+            <div class="mt-6 border-t border-line pt-6">
+                <h3 class="mb-4 text-sm font-semibold text-content-muted uppercase tracking-wide">Contact Page</h3>
+                <div class="grid gap-5 sm:grid-cols-2">
+                    <div class="field">
+                        <label class="field__label" for="contact-eyebrow">Page Eyebrow</label>
+                        <input id="contact-eyebrow" type="text" class="input" wire:model="settings.contact.page_eyebrow"
+                            placeholder="Get in touch" />
+                        @error('settings.contact.page_eyebrow') <p class="field__error">{{ $message }}</p> @enderror
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="contact-title">Page Title</label>
+                        <input id="contact-title" type="text" class="input" wire:model="settings.contact.page_title"
+                            placeholder="We are Here For You" />
+                        @error('settings.contact.page_title') <p class="field__error">{{ $message }}</p> @enderror
+                    </div>
+                    <div class="field sm:col-span-2">
+                        <label class="field__label" for="contact-subtitle">Page Subtitle</label>
+                        <textarea id="contact-subtitle" rows="2" class="textarea !min-h-0"
+                            wire:model="settings.contact.page_subtitle"></textarea>
+                        @error('settings.contact.page_subtitle') <p class="field__error">{{ $message }}</p> @enderror
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="contact-btn">Form Button Text</label>
+                        <input id="contact-btn" type="text" class="input" wire:model="settings.contact.form_button"
+                            placeholder="Send Message" />
+                        @error('settings.contact.form_button') <p class="field__error">{{ $message }}</p> @enderror
+                    </div>
+                    <div class="field sm:col-span-2">
+                        <label class="field__label" for="contact-success">Form Success Message</label>
+                        <textarea id="contact-success" rows="2" class="textarea !min-h-0"
+                            wire:model="settings.contact.form_success"></textarea>
+                        @error('settings.contact.form_success') <p class="field__error">{{ $message }}</p> @enderror
+                    </div>
                 </div>
             </div>
         </section>

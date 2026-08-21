@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Department;
+use App\Models\Doctor;
 use App\Models\PageSection;
 use App\Models\Service;
 use App\Models\Testimonial;
@@ -69,5 +70,73 @@ class LandingPageTest extends TestCase
         ]);
 
         $this->get('/')->assertOk()->assertSee('99%')->assertSee('Success Rate');
+    }
+
+    public function test_department_show_page_displays_doctors_and_services(): void
+    {
+        $department = Department::factory()->create([
+            'name' => 'Cardiology',
+            'slug' => 'cardiology',
+            'is_visible' => true,
+        ]);
+
+        Doctor::factory()->create([
+            'department_id' => $department->id,
+            'name' => 'Dr. Anil Mehta',
+            'is_visible' => true,
+        ]);
+
+        Service::factory()->create([
+            'department_id' => $department->id,
+            'title' => 'Cardiac Cath Lab',
+            'is_visible' => true,
+        ]);
+
+        $this->get(route('departments.show', $department))
+            ->assertOk()
+            ->assertSee('Cardiology')
+            ->assertSee('Dr. Anil Mehta')
+            ->assertSee('Cardiac Cath Lab');
+    }
+
+    public function test_hidden_department_returns_404(): void
+    {
+        $department = Department::factory()->create([
+            'slug' => 'hidden-dept',
+            'is_visible' => false,
+        ]);
+
+        $this->get(route('departments.show', $department))->assertNotFound();
+    }
+
+    public function test_doctor_profile_page_displays_info(): void
+    {
+        $department = Department::factory()->create(['name' => 'Cardiology']);
+
+        $doctor = Doctor::factory()->create([
+            'department_id' => $department->id,
+            'name' => 'Dr. Anil Mehta',
+            'designation' => 'Sr. Interventional Cardiologist',
+            'qualification' => 'MBBS, MD, DM (Cardiology)',
+            'bio' => '22 years of experience.',
+            'is_visible' => true,
+        ]);
+
+        $this->get(route('doctors.show', $doctor))
+            ->assertOk()
+            ->assertSee('Dr. Anil Mehta')
+            ->assertSee('Sr. Interventional Cardiologist')
+            ->assertSee('MBBS, MD, DM (Cardiology)')
+            ->assertSee('22 years of experience.')
+            ->assertSee('Cardiology');
+    }
+
+    public function test_hidden_doctor_returns_404(): void
+    {
+        $doctor = Doctor::factory()->create([
+            'is_visible' => false,
+        ]);
+
+        $this->get(route('doctors.show', $doctor))->assertNotFound();
     }
 }

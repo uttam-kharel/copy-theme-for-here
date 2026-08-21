@@ -8,7 +8,7 @@
 
         <div class="doctors-grid">
             @foreach ($doctors as $doctor)
-                <article class="card card--interactive doctor-card">
+                <a href="{{ route('doctors.show', $doctor) }}" class="card card--interactive doctor-card">
                     <div class="doctor-card__photo">
                         @if ($doctor->photo)
                             <img src="{{ Storage::url($doctor->photo) }}" alt="{{ $doctor->name }}"
@@ -26,13 +26,16 @@
                             <p class="doctor-card__qualification">{{ $doctor->qualification }}</p>
                         @endif
                     </div>
-                </article>
+                </a>
             @endforeach
         </div>
 
+        @php
+            $viewAll = $section->content('view_all', ['label' => 'Meet All Doctors', 'url' => '/doctors']);
+        @endphp
         <div class="mt-10 text-center">
-            <a href="{{ route('doctors') }}" class="btn btn--outline">
-                Meet All Doctors
+            <a href="{{ url($viewAll['url']) }}" class="btn btn--outline">
+                {{ $viewAll['label'] }}
                 <x-ui.icon name="arrow-right" class="h-4 w-4" />
             </a>
         </div>

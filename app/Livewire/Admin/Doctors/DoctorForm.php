@@ -19,6 +19,16 @@ class DoctorForm extends Form
 
     public string $qualification = '';
 
+    public string $education = '';
+
+    public ?int $experience_years = null;
+
+    public string $opd_times = '';
+
+    public string $achievements = '';
+
+    public string $languages = '';
+
     public string $bio = '';
 
     /** @var mixed */
@@ -33,6 +43,11 @@ class DoctorForm extends Form
             'name' => ['required', 'string', 'min:2', 'max:120'],
             'designation' => ['required', 'string', 'min:2', 'max:140'],
             'qualification' => ['nullable', 'string', 'max:200'],
+            'education' => ['nullable', 'string', 'max:1000'],
+            'experience_years' => ['nullable', 'integer', 'min:0', 'max:60'],
+            'opd_times' => ['nullable', 'string', 'max:500'],
+            'achievements' => ['nullable', 'string', 'max:1000'],
+            'languages' => ['nullable', 'string', 'max:200'],
             'bio' => ['nullable', 'string', 'max:2000'],
             'photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'is_visible' => ['boolean'],
@@ -47,6 +62,11 @@ class DoctorForm extends Form
         $this->name = $doctor->name;
         $this->designation = $doctor->designation;
         $this->qualification = (string) $doctor->qualification;
+        $this->education = (string) $doctor->education;
+        $this->experience_years = $doctor->experience_years;
+        $this->opd_times = (string) $doctor->opd_times;
+        $this->achievements = (string) $doctor->achievements;
+        $this->languages = (string) $doctor->languages;
         $this->bio = (string) $doctor->bio;
         $this->is_visible = $doctor->is_visible;
     }

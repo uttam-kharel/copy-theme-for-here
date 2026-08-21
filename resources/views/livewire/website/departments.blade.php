@@ -5,7 +5,7 @@
 <div class="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
     <div class="departments-grid !mt-0">
         @foreach ($departments as $department)
-            <article class="card card--interactive department-card">
+            <a href="{{ route('departments.show', $department) }}" class="card card--interactive department-card">
                 <span class="department-card__icon">
                     <x-ui.icon :name="$department->icon" class="h-7 w-7" />
                 </span>
@@ -16,7 +16,7 @@
                     <span class="badge badge--primary">{{ $department->doctors_count }} doctors</span>
                     <span class="badge badge--muted">{{ $department->services_count }} services</span>
                 </div>
-            </article>
+            </a>
         @endforeach
     </div>
 </div>

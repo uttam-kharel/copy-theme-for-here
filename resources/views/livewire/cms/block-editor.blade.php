@@ -23,6 +23,35 @@
         @endif
     </div>
 
+    {{-- Section image (hero, about) --}}
+    @if ($imageContentKey)
+        <div class="field">
+            <span class="field__label">{{ $section->key === 'hero' ? 'Hero Image' : 'About Image' }}</span>
+            <div class="image-picker">
+                @if ($currentImageUrl)
+                    <img src="{{ $currentImageUrl }}" alt="" class="image-picker__thumb" />
+                @else
+                    <span class="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-surface-muted text-content-muted">
+                        <x-ui.icon name="image" class="h-6 w-6" />
+                    </span>
+                @endif
+
+                <div class="flex-1">
+                    <input type="file" accept="image/png,image/jpeg,image/webp"
+                        class="file-input" wire:model="sectionImage" />
+                    @error('sectionImage') <p class="field__error">{{ $message }}</p> @enderror
+                    <p class="field__hint">JPG, PNG or WebP · max 4 MB</p>
+                </div>
+            </div>
+            @if ($currentImageUrl)
+                <button type="button" wire:click="removeSectionImage" class="btn btn--ghost btn--sm !text-red-600 mt-2">
+                    <x-ui.icon name="trash" class="h-3.5 w-3.5" />
+                    Remove image
+                </button>
+            @endif
+        </div>
+    @endif
+
     {{-- Repeatable blocks --}}
     @if ($section->key === 'stats')
         <div>
