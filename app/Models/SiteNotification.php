@@ -13,12 +13,15 @@ class SiteNotification extends Model
         'title',
         'body',
         'image',
+        'content_type',
+        'content_url',
         'type',
         'button_label',
         'button_url',
         'is_visible',
         'starts_at',
         'ends_at',
+        'sort_order',
     ];
 
     protected function casts(): array
@@ -27,6 +30,7 @@ class SiteNotification extends Model
             'is_visible' => 'boolean',
             'starts_at' => 'datetime',
             'ends_at' => 'datetime',
+            'sort_order' => 'integer',
         ];
     }
 
@@ -40,7 +44,8 @@ class SiteNotification extends Model
             })
             ->where(function ($q) use ($now) {
                 $q->whereNull('ends_at')->orWhere('ends_at', '>=', $now);
-            });
+            })
+            ->orderBy('sort_order');
     }
 
     public function isCurrentlyActive(): bool
