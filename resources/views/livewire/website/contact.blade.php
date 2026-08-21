@@ -55,21 +55,21 @@
             <div class="field">
                 <label class="field__label" for="name">Full Name *</label>
                 <input id="name" type="text" class="input" placeholder="Your name"
-                    wire:model="name" />
+                    wire:model="name" autocomplete="name" />
                 @error('name') <p class="field__error">{{ $message }}</p> @enderror
             </div>
 
             <div class="field">
                 <label class="field__label" for="email">Email *</label>
                 <input id="email" type="email" class="input" placeholder="you@example.com"
-                    wire:model="email" />
+                    wire:model="email" autocomplete="email" spellcheck="false" />
                 @error('email') <p class="field__error">{{ $message }}</p> @enderror
             </div>
 
             <div class="field">
                 <label class="field__label" for="phone">Phone</label>
-                <input id="phone" type="tel" class="input" placeholder="+91 ..."
-                    wire:model="phone" />
+                <input id="phone" type="tel" class="input" placeholder="+91…"
+                    wire:model="phone" autocomplete="tel" inputmode="tel" />
                 @error('phone') <p class="field__error">{{ $message }}</p> @enderror
             </div>
 

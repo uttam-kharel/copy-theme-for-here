@@ -8,11 +8,26 @@
     overflow: hidden;
     position: relative;
 
+    &::before {
+        content: '';
+        background-image: radial-gradient(var(--color-primary-200) 1px, transparent 1px);
+        background-size: 24px 24px;
+        opacity: 0.15;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
+
     .dark & {
         background:
             radial-gradient(60rem 30rem at 110% -10%, var(--color-primary-950), transparent 60%),
             radial-gradient(50rem 26rem at -15% 110%, var(--color-secondary-950), transparent 55%),
             var(--surface);
+
+        &::before {
+            background-image: radial-gradient(var(--color-primary-800) 1px, transparent 1px);
+            opacity: 0.08;
+        }
     }
 }
 

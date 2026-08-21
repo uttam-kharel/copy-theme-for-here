@@ -45,8 +45,11 @@
 
 .doctor-card__initials {
     color: var(--color-primary-700);
+    font-family: var(--font-display);
     font-size: 2.5rem;
     font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
 
     .dark & {
         color: var(--color-primary-300);
@@ -130,8 +133,11 @@
 
 .doctor-profile__initials {
     color: var(--color-primary-700);
+    font-family: var(--font-display);
     font-size: 4rem;
     font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
 
     .dark & {
         color: var(--color-primary-300);

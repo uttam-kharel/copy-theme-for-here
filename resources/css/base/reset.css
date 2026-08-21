@@ -3,6 +3,12 @@
 
 html {
     scroll-behavior: smooth;
+    color-scheme: light;
+    touch-action: manipulation;
+
+    .dark & {
+        color-scheme: dark;
+    }
 }
 
 body {
@@ -13,6 +19,13 @@ img,
 svg,
 video {
     max-width: 100%;
+    height: auto;
+}
+
+/* Prevent overscroll bounce in modals/drawers */
+[role='dialog'],
+.mobile-drawer {
+    overscroll-behavior: contain;
 }
 
 ::selection {

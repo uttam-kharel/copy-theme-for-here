@@ -1,8 +1,20 @@
 /* Stats bar. */
 
 .stats {
-    background: linear-gradient(120deg, var(--color-primary-700), var(--color-secondary-700));
+    background:
+        radial-gradient(30rem 15rem at 90% 50%, rgb(255 255 255 / 8%), transparent 60%),
+        linear-gradient(120deg, var(--color-primary-700), var(--color-secondary-700));
     color: #fff;
+    position: relative;
+
+    &::before {
+        content: '';
+        background-image: radial-gradient(rgb(255 255 255 / 10%) 1px, transparent 1px);
+        background-size: 20px 20px;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+    }
 }
 
 .stats__grid {
