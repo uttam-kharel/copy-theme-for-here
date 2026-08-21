@@ -6,6 +6,7 @@ use App\Livewire\Admin\Departments\Edit;
 use App\Livewire\Admin\Navigations\Create as NavigationCreate;
 use App\Livewire\Admin\Navigations\Edit as NavigationEdit;
 use App\Livewire\Cms\PageBuilder;
+use App\Livewire\Website\Awards;
 use App\Livewire\Website\Blog\Index;
 use App\Livewire\Website\Blog\Show;
 use App\Livewire\Website\Careers;
@@ -15,9 +16,21 @@ use App\Livewire\Website\Departments;
 use App\Livewire\Website\DepartmentShow;
 use App\Livewire\Website\Doctors;
 use App\Livewire\Website\DoctorShow;
+use App\Livewire\Website\Downloads;
+use App\Livewire\Website\Events;
 use App\Livewire\Website\Home;
+use App\Livewire\Website\Insurance;
+use App\Livewire\Website\InternationalPatients;
+use App\Livewire\Website\MedicalGlossary;
 use App\Livewire\Website\Packages;
+use App\Livewire\Website\PatientFeedback;
+use App\Livewire\Website\PrivacyPolicy;
 use App\Livewire\Website\Services;
+use App\Livewire\Website\Sitemap;
+use App\Livewire\Website\Terms;
+use App\Livewire\Website\VirtualTour;
+use App\Models\PageContent;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', Home::class)->name('home');
@@ -32,6 +45,28 @@ Route::get('/contact', Contact::class)->name('contact');
 Route::get('/careers', Careers::class)->name('careers');
 Route::get('/careers/{career}', CareerShow::class)->name('careers.show');
 Route::get('/packages', Packages::class)->name('packages');
+Route::get('/about', Home::class)->name('about');
+Route::get('/privacy-policy', PrivacyPolicy::class)->name('privacy-policy');
+Route::get('/terms', Terms::class)->name('terms');
+Route::get('/international-patients', InternationalPatients::class)->name('international-patients');
+Route::get('/awards', Awards::class)->name('awards');
+Route::get('/insurance', Insurance::class)->name('insurance');
+Route::get('/medical-glossary', MedicalGlossary::class)->name('medical-glossary');
+Route::get('/events', Events::class)->name('events');
+Route::get('/downloads', Downloads::class)->name('downloads');
+Route::get('/virtual-tour', VirtualTour::class)->name('virtual-tour');
+Route::get('/patient-feedback', PatientFeedback::class)->name('patient-feedback');
+Route::get('/sitemap', Sitemap::class)->name('sitemap');
+
+Route::post('/api/newsletter/subscribe', function (Request $request) {
+    $email = $request->validate(['email' => 'required|email'])['email'];
+    PageContent::firstOrCreate(
+        ['section_key' => 'newsletter', 'title' => $email],
+        ['body' => '', 'content_value' => ['subscribed_at' => now()->toISOString()]]
+    );
+
+    return response()->json(['message' => 'Subscribed successfully']);
+});
 
 // Admin authentication
 Route::middleware('guest')->group(function () {

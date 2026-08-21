@@ -39,6 +39,12 @@
 
                 <div class="navbar__actions">
                     <button type="button"
+                        x-on:click="window.dispatchEvent(new CustomEvent('open-search'))"
+                        class="btn btn--ghost btn--icon"
+                        aria-label="Search">
+                        <x-ui.icon name="search" class="h-5 w-5" />
+                    </button>
+                    <button type="button"
                         x-on:click="theme = theme === 'dark' ? 'light' : 'dark'"
                         class="btn btn--ghost btn--icon"
                         aria-label="Toggle dark mode">

@@ -32,6 +32,10 @@
     <a href="#main-content" class="skip-link">Skip to main content</a>
     {{ $slot }}
     <x-website.notification-popup />
+    <x-website.ui-kit />
+    <x-website.search-modal />
+    <x-website.newsletter-banner />
+    <x-website.whatsapp-widget />
     @stack('scripts')
     @livewireScripts
 </body>
