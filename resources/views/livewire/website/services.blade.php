@@ -1,6 +1,13 @@
 <div>
-<x-ui.section-heading eyebrow="What we offer" title="Care Tailored To Every Need"
-    subtitle="Preventive, diagnostic and therapeutic services under one roof." />
+@if ($section)
+    <x-ui.section-heading
+        eyebrow="{{ $section->subheading }}"
+        title="{{ $section->heading }}"
+        subtitle="{{ $section->body }}" />
+@else
+    <x-ui.section-heading eyebrow="What we offer" title="Care Tailored To Every Need"
+        subtitle="Preventive, diagnostic and therapeutic services under one roof." />
+@endif
 
 <div class="mx-auto max-w-7xl space-y-14 px-4 pb-20 sm:px-6">
     @foreach ($grouped as $groupName => $services)

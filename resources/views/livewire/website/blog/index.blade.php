@@ -1,11 +1,13 @@
 <div>
-<x-ui.section-heading eyebrow="Health blog" title="Tips For A Healthier Life"
-    subtitle="Practical guidance from our doctors, written for you." />
+<x-ui.section-heading
+    eyebrow="{{ \App\Models\Setting::get('blog.eyebrow', 'Health blog') }}"
+    title="{{ \App\Models\Setting::get('blog.title', 'Tips For A Healthier Life') }}"
+    subtitle="{{ \App\Models\Setting::get('blog.subtitle', 'Practical guidance from our doctors, written for you.') }}" />
 
 <div class="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
     @if ($posts->isEmpty())
-        <x-ui.empty-state icon="newspaper" title="No articles yet"
-            description="Our doctors are writing. Check back soon." />
+        <x-ui.empty-state icon="newspaper" title="{{ \App\Models\Setting::get('blog.empty_title', 'No articles yet') }}"
+            description="{{ \App\Models\Setting::get('blog.empty_description', 'Our doctors are writing. Check back soon.') }}" />
     @else
         <div class="blog-grid !mt-0">
             @foreach ($posts as $post)
@@ -22,7 +24,7 @@
                         <h2 class="post-card__title">{{ $post->title }}</h2>
                         <p class="post-card__excerpt">{{ Str::limit($post->excerpt, 110) }}</p>
                         <span class="inline-flex items-center gap-1 text-sm font-medium text-primary-700 dark:text-primary-300">
-                            Read article
+                            {{ \App\Models\Setting::get('blog.read_label', 'Read article') }}
                             <x-ui.icon name="arrow-right" class="h-4 w-4" />
                         </span>
                     </div>

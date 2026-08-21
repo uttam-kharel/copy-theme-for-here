@@ -5,7 +5,7 @@
             <a href="{{ route('departments') }}"
                 class="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-content-muted hover:text-content-strong">
                 <x-ui.icon name="chevron-left" class="h-4 w-4" />
-                All Departments
+                {{ \App\Models\Setting::get('departments.back_label', 'All Departments') }}
             </a>
 
             <div class="dept-hero">
@@ -21,8 +21,8 @@
                         <p class="mt-4 max-w-2xl text-content">{{ $department->description }}</p>
                     @endif
                     <div class="mt-4 flex gap-3">
-                        <span class="badge badge--primary">{{ $doctors->count() }} Doctors</span>
-                        <span class="badge badge--muted">{{ $services->count() }} Services</span>
+                        <span class="badge badge--primary">{{ $doctors->count() }} {{ \App\Models\Setting::get('departments.doctors_badge', 'Doctors') }}</span>
+                        <span class="badge badge--muted">{{ $services->count() }} {{ \App\Models\Setting::get('departments.services_badge', 'Services') }}</span>
                     </div>
                 </div>
             </div>
@@ -34,8 +34,8 @@
         <section class="section section--muted">
             <div class="mx-auto max-w-7xl px-4 sm:px-6">
                 <div class="section-head">
-                    <span class="section-head__eyebrow">What we offer</span>
-                    <h2 class="section-head__title">Services in {{ $department->name }}</h2>
+                    <span class="section-head__eyebrow">{{ \App\Models\Setting::get('departments.services_eyebrow', 'What we offer') }}</span>
+                    <h2 class="section-head__title">{{ \App\Models\Setting::get('departments.services_heading', 'Services in') }} {{ $department->name }}</h2>
                 </div>
 
                 <div class="services-grid !mt-0">
@@ -57,18 +57,18 @@
     <section class="section">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
             <div class="section-head">
-                <span class="section-head__eyebrow">Our team</span>
-                <h2 class="section-head__title">Doctors in {{ $department->name }}</h2>
-                <p class="section-head__subtitle">Specialists dedicated to {{ strtolower($department->name) }} care.</p>
+                <span class="section-head__eyebrow">{{ \App\Models\Setting::get('departments.doctors_eyebrow', 'Our team') }}</span>
+                <h2 class="section-head__title">{{ \App\Models\Setting::get('departments.doctors_heading', 'Doctors in') }} {{ $department->name }}</h2>
+                <p class="section-head__subtitle">{{ \App\Models\Setting::get('departments.doctors_subtitle', 'Specialists dedicated to') }} {{ strtolower($department->name) }} {{ \App\Models\Setting::get('departments.doctors_subtitle_suffix', 'care.') }}</p>
             </div>
 
             @if ($doctors->isEmpty())
-                <x-ui.empty-state icon="stethoscope" title="No doctors listed"
-                    description="Check back soon — our team is growing." />
+                <x-ui.empty-state icon="stethoscope" title="{{ \App\Models\Setting::get('departments.empty_doctors_title', 'No doctors listed') }}"
+                    description="{{ \App\Models\Setting::get('departments.empty_doctors_desc', 'Check back soon — our team is growing.') }}" />
             @else
                 <div class="doctors-grid !mt-0">
                     @foreach ($doctors as $doctor)
-                        <article class="card card--interactive doctor-card">
+                        <a href="{{ route('doctors.show', $doctor) }}" class="card card--interactive doctor-card">
                             <div class="doctor-card__photo">
                                 @if ($doctor->photo)
                                     <img src="{{ Storage::url($doctor->photo) }}" alt="{{ $doctor->name }}" loading="lazy" />
@@ -85,7 +85,7 @@
                                     <p class="doctor-card__qualification">{{ $doctor->qualification }}</p>
                                 @endif
                             </div>
-                        </article>
+                        </a>
                     @endforeach
                 </div>
             @endif

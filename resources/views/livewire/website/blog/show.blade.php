@@ -3,7 +3,7 @@
     <a href="{{ route('blog.index') }}"
         class="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-content-muted hover:text-content-strong">
         <x-ui.icon name="chevron-left" class="h-4 w-4" />
-        Back to blog
+        {{ \App\Models\Setting::get('blog.back_label', 'Back to blog') }}
     </a>
 
     <span class="post-card__date block">
@@ -30,7 +30,7 @@
 @if ($related->isNotEmpty())
     <section class="section section--muted">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
-            <h2 class="mb-8 text-center text-2xl">Keep Reading</h2>
+            <h2 class="mb-8 text-center text-2xl">{{ \App\Models\Setting::get('blog.related_title', 'Keep Reading') }}</h2>
             <div class="blog-grid !mt-0">
                 @foreach ($related as $post)
                     <a href="{{ route('blog.show', $post) }}" class="card card--interactive post-card">

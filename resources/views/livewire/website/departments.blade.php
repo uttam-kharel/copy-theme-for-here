@@ -1,6 +1,13 @@
 <div>
-<x-ui.section-heading eyebrow="Our specialities" title="Centres Of Excellence"
-    subtitle="Super-specialist-led departments working together for complete, coordinated care." />
+@if ($section)
+    <x-ui.section-heading
+        eyebrow="{{ $section->subheading }}"
+        title="{{ $section->heading }}"
+        subtitle="{{ $section->body }}" />
+@else
+    <x-ui.section-heading eyebrow="Our specialities" title="Centres Of Excellence"
+        subtitle="Super-specialist-led departments working together for complete, coordinated care." />
+@endif
 
 <div class="mx-auto max-w-7xl px-4 pb-20 sm:px-6">
     <div class="departments-grid !mt-0">

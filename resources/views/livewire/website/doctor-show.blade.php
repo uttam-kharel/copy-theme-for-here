@@ -5,7 +5,7 @@
             <a href="{{ route('doctors') }}"
                 class="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-content-muted hover:text-content-strong">
                 <x-ui.icon name="chevron-left" class="h-4 w-4" />
-                All Doctors
+                {{ \App\Models\Setting::get('doctors.back_label', 'All Doctors') }}
             </a>
 
             <div class="doctor-profile">
@@ -42,7 +42,7 @@
                                 <x-ui.icon name="clock" class="h-5 w-5" />
                                 <div>
                                     <span class="doctor-profile__stat-value">{{ $doctor->experience_years }}+</span>
-                                    <span class="doctor-profile__stat-label">Years Experience</span>
+                                    <span class="doctor-profile__stat-label">{{ \App\Models\Setting::get('doctors.experience_label', 'Years Experience') }}</span>
                                 </div>
                             </div>
                         @endif
@@ -50,7 +50,7 @@
                             <div class="doctor-profile__stat">
                                 <x-ui.icon name="calendar" class="h-5 w-5" />
                                 <div>
-                                    <span class="doctor-profile__stat-value">OPD</span>
+                                    <span class="doctor-profile__stat-value">{{ \App\Models\Setting::get('doctors.opd_label', 'OPD') }}</span>
                                     <span class="doctor-profile__stat-label">{{ $doctor->opd_times }}</span>
                                 </div>
                             </div>
@@ -59,7 +59,7 @@
                             <div class="doctor-profile__stat">
                                 <x-ui.icon name="info" class="h-5 w-5" />
                                 <div>
-                                    <span class="doctor-profile__stat-value">Languages</span>
+                                    <span class="doctor-profile__stat-value">{{ \App\Models\Setting::get('doctors.languages_label', 'Languages') }}</span>
                                     <span class="doctor-profile__stat-label">{{ $doctor->languages }}</span>
                                 </div>
                             </div>
@@ -68,21 +68,21 @@
 
                     @if ($doctor->bio)
                         <div class="doctor-profile__section">
-                            <h2 class="doctor-profile__section-title">About</h2>
+                            <h2 class="doctor-profile__section-title">{{ \App\Models\Setting::get('doctors.about_label', 'About') }}</h2>
                             <p class="text-content leading-relaxed">{{ $doctor->bio }}</p>
                         </div>
                     @endif
 
                     @if ($doctor->education)
                         <div class="doctor-profile__section">
-                            <h2 class="doctor-profile__section-title">Education</h2>
+                            <h2 class="doctor-profile__section-title">{{ \App\Models\Setting::get('doctors.education_label', 'Education') }}</h2>
                             <p class="text-content leading-relaxed">{{ $doctor->education }}</p>
                         </div>
                     @endif
 
                     @if ($doctor->achievements)
                         <div class="doctor-profile__section">
-                            <h2 class="doctor-profile__section-title">Achievements & Awards</h2>
+                            <h2 class="doctor-profile__section-title">{{ \App\Models\Setting::get('doctors.achievements_label', 'Achievements & Awards') }}</h2>
                             <p class="text-content leading-relaxed">{{ $doctor->achievements }}</p>
                         </div>
                     @endif
@@ -96,8 +96,8 @@
         <section class="section section--muted">
             <div class="mx-auto max-w-7xl px-4 sm:px-6">
                 <div class="section-head">
-                    <span class="section-head__eyebrow">More in {{ $doctor->department->name }}</span>
-                    <h2 class="section-head__title">Colleagues</h2>
+                    <span class="section-head__eyebrow">{{ \App\Models\Setting::get('doctors.related_eyebrow', 'More in') }} {{ $doctor->department->name }}</span>
+                    <h2 class="section-head__title">{{ \App\Models\Setting::get('doctors.related_title', 'Colleagues') }}</h2>
                 </div>
 
                 <div class="doctors-grid !mt-0">
