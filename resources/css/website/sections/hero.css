@@ -96,6 +96,7 @@
 
 .hero__media {
     animation: fade-in 800ms ease 200ms both;
+    overflow: hidden;
     position: relative;
 }
 
@@ -119,13 +120,23 @@
 }
 
 .hero__float-card--emergency {
-    inset-inline-start: -1rem;
+    inset-inline-start: 0.5rem;
     top: 1.5rem;
 }
 
 .hero__float-card--rating {
     bottom: 1.5rem;
-    inset-inline-end: -0.75rem;
+    inset-inline-end: 0.5rem;
+}
+
+@media (width >= 64rem) {
+    .hero__float-card--emergency {
+        inset-inline-start: -1rem;
+    }
+
+    .hero__float-card--rating {
+        inset-inline-end: -0.75rem;
+    }
 }
 
 .hero__float-icon {

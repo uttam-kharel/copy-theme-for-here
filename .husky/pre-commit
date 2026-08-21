@@ -1,3 +1,46 @@
 #!/usr/bin/env sh
 
+set -e
+
+# ─── Colors ────────────────────────────────────────────────────────────────────
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+NC='\033[0m' # No Color
+
+echo ""
+echo "${YELLOW}🔒 Running pre-commit quality gates...${NC}"
+echo ""
+
+# ─── 1. Lint-staged (Prettier, Stylelint, Pint) ────────────────────────────────
+echo "${YELLOW}▸ Running lint-staged (prettier, stylelint, pint)...${NC}"
 npx lint-staged
+echo "${GREEN}✓ Lint-staged passed${NC}"
+echo ""
+
+# ─── 2. PHP Static Analysis ────────────────────────────────────────────────────
+echo "${YELLOW}▸ Running PHP Pint (full check)...${NC}"
+./vendor/bin/pint --test
+echo "${GREEN}✓ PHP Pint passed${NC}"
+echo ""
+
+# ─── 3. CSS Lint ──────────────────────────────────────────────────────────────
+echo "${YELLOW}▸ Running Stylelint on all CSS...${NC}"
+npm run lint:css
+echo "${GREEN}✓ Stylelint passed${NC}"
+echo ""
+
+# ─── 4. PHP Tests ─────────────────────────────────────────────────────────────
+echo "${YELLOW}▸ Running PHPUnit tests...${NC}"
+php artisan test --parallel
+echo "${GREEN}✓ All tests passed${NC}"
+echo ""
+
+# ─── 5. Vite Build ─────────────────────────────────────────────────────────────
+echo "${YELLOW}▸ Running Vite build...${NC}"
+npx vite build
+echo "${GREEN}✓ Vite build passed${NC}"
+echo ""
+
+echo "${GREEN}🔒 All quality gates passed! Committing...${NC}"
+echo ""

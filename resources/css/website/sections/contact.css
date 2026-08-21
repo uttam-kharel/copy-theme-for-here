@@ -57,6 +57,7 @@
 .contact-page__grid {
     display: grid;
     gap: 2rem;
+    overflow: hidden;
 
     @media (width >= 64rem) {
         grid-template-columns: 1fr 1.4fr;
