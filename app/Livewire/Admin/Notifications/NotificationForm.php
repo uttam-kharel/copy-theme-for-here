@@ -13,6 +13,8 @@ class NotificationForm extends Form
 
     public string $body = '';
 
+    public ?string $image = null;
+
     public string $type = 'info';
 
     public ?string $button_label = null;
@@ -30,6 +32,7 @@ class NotificationForm extends Form
         return [
             'title' => ['required', 'string', 'min:2', 'max:120'],
             'body' => ['required', 'string', 'min:5', 'max:500'],
+            'image' => ['nullable', 'string', 'max:255'],
             'type' => ['required', 'in:info,success,warning,error'],
             'button_label' => ['nullable', 'string', 'max:40'],
             'button_url' => ['nullable', 'string', 'max:255'],
@@ -44,6 +47,7 @@ class NotificationForm extends Form
         $this->notification = $notification;
         $this->title = $notification->title;
         $this->body = $notification->body;
+        $this->image = $notification->image;
         $this->type = $notification->type;
         $this->button_label = $notification->button_label;
         $this->button_url = $notification->button_url;

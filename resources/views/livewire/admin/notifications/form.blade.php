@@ -22,6 +22,13 @@
                 @error('form.body') <p class="field__error">{{ $message }}</p> @enderror
             </div>
 
+            <div class="field sm:col-span-2">
+                <label class="field__label" for="notif-image">Popup Image URL (optional)</label>
+                <input id="notif-image" type="text" class="input" wire:model="form.image"
+                    placeholder="/images/promo-banner.jpg" />
+                <p class="field__hint">Enter an image path or URL for the popup banner</p>
+            </div>
+
             <div class="field">
                 <label class="field__label" for="notif-type">Type</label>
                 <select id="notif-type" class="select" wire:model="form.type">

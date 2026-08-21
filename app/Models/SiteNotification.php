@@ -12,6 +12,7 @@ class SiteNotification extends Model
     protected $fillable = [
         'title',
         'body',
+        'image',
         'type',
         'button_label',
         'button_url',
