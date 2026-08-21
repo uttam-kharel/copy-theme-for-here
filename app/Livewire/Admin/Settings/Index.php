@@ -32,6 +32,27 @@ class Index extends Component
         'social.youtube',
         'footer.about',
         'footer.copyright',
+        'footer.quick_links_heading',
+        'footer.patients_heading',
+        'footer.contact_heading',
+        'footer.emergency_prefix',
+        'contact.card_phone_label',
+        'contact.card_email_label',
+        'contact.card_address_label',
+        'contact.card_hours_label',
+        'contact.card_emergency_prefix',
+        'contact.form_name_label',
+        'contact.form_name_placeholder',
+        'contact.form_email_label',
+        'contact.form_email_placeholder',
+        'contact.form_phone_label',
+        'contact.form_phone_placeholder',
+        'contact.form_subject_label',
+        'contact.form_subject_placeholder',
+        'contact.form_message_label',
+        'contact.form_message_placeholder',
+        'departments.badge_doctors',
+        'departments.badge_services',
     ];
 
     public function mount(): void
@@ -99,6 +120,31 @@ class Index extends Component
             'settings.departments.doctors_subtitle_suffix' => ['nullable', 'string', 'max:20'],
             'settings.departments.empty_doctors_title' => ['nullable', 'string', 'max:40'],
             'settings.departments.empty_doctors_desc' => ['nullable', 'string', 'max:200'],
+            // Footer
+            'settings.footer.quick_links_heading' => ['nullable', 'string', 'max:40'],
+            'settings.footer.patients_heading' => ['nullable', 'string', 'max:40'],
+            'settings.footer.contact_heading' => ['nullable', 'string', 'max:40'],
+            'settings.footer.emergency_prefix' => ['nullable', 'string', 'max:30'],
+            // Contact page cards
+            'settings.contact.card_phone_label' => ['nullable', 'string', 'max:30'],
+            'settings.contact.card_email_label' => ['nullable', 'string', 'max:30'],
+            'settings.contact.card_address_label' => ['nullable', 'string', 'max:30'],
+            'settings.contact.card_hours_label' => ['nullable', 'string', 'max:30'],
+            'settings.contact.card_emergency_prefix' => ['nullable', 'string', 'max:30'],
+            // Contact form
+            'settings.contact.form_name_label' => ['nullable', 'string', 'max:40'],
+            'settings.contact.form_name_placeholder' => ['nullable', 'string', 'max:40'],
+            'settings.contact.form_email_label' => ['nullable', 'string', 'max:40'],
+            'settings.contact.form_email_placeholder' => ['nullable', 'string', 'max:60'],
+            'settings.contact.form_phone_label' => ['nullable', 'string', 'max:30'],
+            'settings.contact.form_phone_placeholder' => ['nullable', 'string', 'max:30'],
+            'settings.contact.form_subject_label' => ['nullable', 'string', 'max:30'],
+            'settings.contact.form_subject_placeholder' => ['nullable', 'string', 'max:60'],
+            'settings.contact.form_message_label' => ['nullable', 'string', 'max:30'],
+            'settings.contact.form_message_placeholder' => ['nullable', 'string', 'max:60'],
+            // Department badges
+            'settings.departments.badge_doctors' => ['nullable', 'string', 'max:20'],
+            'settings.departments.badge_services' => ['nullable', 'string', 'max:20'],
         ];
     }
 

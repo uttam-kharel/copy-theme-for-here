@@ -20,8 +20,8 @@
                 <p class="department-card__tagline">{{ $department->tagline }}</p>
                 <p class="mt-3 text-sm text-content-muted">{{ $department->description }}</p>
                 <div class="mt-4 flex gap-2">
-                    <span class="badge badge--primary">{{ $department->doctors_count }} doctors</span>
-                    <span class="badge badge--muted">{{ $department->services_count }} services</span>
+                    <span class="badge badge--primary">{{ $department->doctors_count }} {{ \App\Models\Setting::get('departments.badge_doctors', 'doctors') }}</span>
+                    <span class="badge badge--muted">{{ $department->services_count }} {{ \App\Models\Setting::get('departments.badge_services', 'services') }}</span>
                 </div>
             </a>
         @endforeach

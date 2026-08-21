@@ -114,6 +114,80 @@
                         @error('settings.contact.form_success') <p class="field__error">{{ $message }}</p> @enderror
                     </div>
                 </div>
+
+                <div class="mt-4 border-t border-line pt-4">
+                    <h4 class="mb-3 text-xs font-semibold text-content-muted uppercase tracking-wide">Contact Card Labels</h4>
+                    <div class="grid gap-4 sm:grid-cols-4">
+                        <div class="field">
+                            <label class="field__label" for="card-phone">Phone Label</label>
+                            <input id="card-phone" type="text" class="input" wire:model="settings.contact.card_phone_label" placeholder="Phone" />
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="card-email">Email Label</label>
+                            <input id="card-email" type="text" class="input" wire:model="settings.contact.card_email_label" placeholder="Email" />
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="card-address">Address Label</label>
+                            <input id="card-address" type="text" class="input" wire:model="settings.contact.card_address_label" placeholder="Address" />
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="card-hours">Hours Label</label>
+                            <input id="card-hours" type="text" class="input" wire:model="settings.contact.card_hours_label" placeholder="OPD Hours" />
+                        </div>
+                    </div>
+                    <div class="field mt-3">
+                        <label class="field__label" for="card-emergency-prefix">Emergency Prefix</label>
+                        <input id="card-emergency-prefix" type="text" class="input sm:max-w-xs" wire:model="settings.contact.card_emergency_prefix" placeholder="Emergency:" />
+                    </div>
+                </div>
+
+                <div class="mt-4 border-t border-line pt-4">
+                    <h4 class="mb-3 text-xs font-semibold text-content-muted uppercase tracking-wide">Form Field Labels</h4>
+                    <div class="grid gap-4 sm:grid-cols-3">
+                        <div class="field">
+                            <label class="field__label" for="form-name-label">Name Label</label>
+                            <input id="form-name-label" type="text" class="input" wire:model="settings.contact.form_name_label" placeholder="Full Name" />
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="form-email-label">Email Label</label>
+                            <input id="form-email-label" type="text" class="input" wire:model="settings.contact.form_email_label" placeholder="Email" />
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="form-phone-label">Phone Label</label>
+                            <input id="form-phone-label" type="text" class="input" wire:model="settings.contact.form_phone_label" placeholder="Phone" />
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="form-subject-label">Subject Label</label>
+                            <input id="form-subject-label" type="text" class="input" wire:model="settings.contact.form_subject_label" placeholder="Subject" />
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="form-message-label">Message Label</label>
+                            <input id="form-message-label" type="text" class="input" wire:model="settings.contact.form_message_label" placeholder="Message" />
+                        </div>
+                    </div>
+                    <div class="grid gap-4 mt-3 sm:grid-cols-3">
+                        <div class="field">
+                            <label class="field__label" for="form-name-ph">Name Placeholder</label>
+                            <input id="form-name-ph" type="text" class="input" wire:model="settings.contact.form_name_placeholder" placeholder="Your name" />
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="form-email-ph">Email Placeholder</label>
+                            <input id="form-email-ph" type="text" class="input" wire:model="settings.contact.form_email_placeholder" placeholder="you@example.com" />
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="form-phone-ph">Phone Placeholder</label>
+                            <input id="form-phone-ph" type="text" class="input" wire:model="settings.contact.form_phone_placeholder" placeholder="+91…" />
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="form-subject-ph">Subject Placeholder</label>
+                            <input id="form-subject-ph" type="text" class="input" wire:model="settings.contact.form_subject_placeholder" placeholder="Appointment enquiry" />
+                        </div>
+                        <div class="field">
+                            <label class="field__label" for="form-message-ph">Message Placeholder</label>
+                            <input id="form-message-ph" type="text" class="input" wire:model="settings.contact.form_message_placeholder" placeholder="How can we help?" />
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -145,6 +219,28 @@
                     <input id="footer-copyright" type="text" class="input" wire:model="settings.footer.copyright" />
                     <p class="field__hint">Use <code>:year</code> to insert the current year automatically.</p>
                     @error('settings.footer.copyright') <p class="field__error">{{ $message }}</p> @enderror
+                </div>
+                <div class="grid gap-5 border-t border-line pt-5 sm:grid-cols-3">
+                    <div class="field">
+                        <label class="field__label" for="footer-quick-links">Quick Links Heading</label>
+                        <input id="footer-quick-links" type="text" class="input" wire:model="settings.footer.quick_links_heading"
+                            placeholder="Quick Links" />
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="footer-patients">Patients Heading</label>
+                        <input id="footer-patients" type="text" class="input" wire:model="settings.footer.patients_heading"
+                            placeholder="For Patients" />
+                    </div>
+                    <div class="field">
+                        <label class="field__label" for="footer-contact">Contact Heading</label>
+                        <input id="footer-contact" type="text" class="input" wire:model="settings.footer.contact_heading"
+                            placeholder="Contact" />
+                    </div>
+                </div>
+                <div class="field sm:grid-cols-2">
+                    <label class="field__label" for="footer-emergency">Emergency Prefix</label>
+                    <input id="footer-emergency" type="text" class="input" wire:model="settings.footer.emergency_prefix"
+                        placeholder="Emergency:" />
                 </div>
             </div>
         </section>

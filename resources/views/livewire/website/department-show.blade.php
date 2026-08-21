@@ -21,8 +21,8 @@
                         <p class="mt-4 max-w-2xl text-content">{{ $department->description }}</p>
                     @endif
                     <div class="mt-4 flex gap-3">
-                        <span class="badge badge--primary">{{ $doctors->count() }} {{ \App\Models\Setting::get('departments.doctors_badge', 'Doctors') }}</span>
-                        <span class="badge badge--muted">{{ $services->count() }} {{ \App\Models\Setting::get('departments.services_badge', 'Services') }}</span>
+                        <span class="badge badge--primary">{{ $doctors->count() }} {{ \App\Models\Setting::get('departments.badge_doctors', 'Doctors') }}</span>
+                        <span class="badge badge--muted">{{ $services->count() }} {{ \App\Models\Setting::get('departments.badge_services', 'Services') }}</span>
                     </div>
                 </div>
             </div>

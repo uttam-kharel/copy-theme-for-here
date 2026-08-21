@@ -53,7 +53,7 @@
             </div>
 
             <div>
-                <h3 class="footer__heading">Quick Links</h3>
+                <h3 class="footer__heading">{{ \App\Models\Setting::get('footer.quick_links_heading', 'Quick Links') }}</h3>
                 <div class="footer__links">
                     @foreach ($footerQuickLinks as $link)
                         <a href="{{ $link->resolvedUrl() }}" class="footer__link">
@@ -67,7 +67,7 @@
             </div>
 
             <div>
-                <h3 class="footer__heading">For Patients</h3>
+                <h3 class="footer__heading">{{ \App\Models\Setting::get('footer.patients_heading', 'For Patients') }}</h3>
                 <div class="footer__links">
                     @foreach ($footerPatients as $link)
                         <a href="{{ $link->resolvedUrl() }}" class="footer__link">
@@ -81,7 +81,7 @@
             </div>
 
             <div>
-                <h3 class="footer__heading">Contact</h3>
+                <h3 class="footer__heading">{{ \App\Models\Setting::get('footer.contact_heading', 'Contact') }}</h3>
                 <p class="footer__contact-item">
                     <x-ui.icon name="map-pin" class="h-4.5 w-4.5" />
                     {{ \App\Models\Setting::get('contact.address') }}
@@ -90,7 +90,7 @@
                     <x-ui.icon name="phone" class="h-4.5 w-4.5" />
                     <span>
                         {{ \App\Models\Setting::get('contact.phone') }}<br />
-                        Emergency: {{ \App\Models\Setting::get('contact.emergency') }}
+                        {{ \App\Models\Setting::get('footer.emergency_prefix', 'Emergency:') }} {{ \App\Models\Setting::get('contact.emergency') }}
                     </span>
                 </p>
                 <p class="footer__contact-item">
