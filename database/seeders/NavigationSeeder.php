@@ -59,10 +59,24 @@ class NavigationSeeder extends Seeder
                 'position' => 'both',
             ],
             [
+                'label' => 'Packages',
+                'route' => 'packages',
+                'icon' => 'heart',
+                'sort_order' => 7,
+                'position' => 'both',
+            ],
+            [
+                'label' => 'Careers',
+                'route' => 'careers',
+                'icon' => 'briefcase',
+                'sort_order' => 8,
+                'position' => 'both',
+            ],
+            [
                 'label' => 'Contact',
                 'route' => 'contact',
                 'icon' => 'mail',
-                'sort_order' => 7,
+                'sort_order' => 9,
                 'position' => 'both',
             ],
         ];

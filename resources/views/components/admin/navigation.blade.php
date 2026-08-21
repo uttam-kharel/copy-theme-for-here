@@ -41,6 +41,18 @@
             <x-ui.icon name="newspaper" class="h-4 w-4" />
             Blog Posts
         </a>
+        <a href="{{ route('admin.notifications.index') }}" class="sidebar__link {{ request()->routeIs('admin.notifications.*') ? 'is-active' : '' }}">
+            <x-ui.icon name="bell" class="h-4 w-4" />
+            Notifications
+        </a>
+        <a href="{{ route('admin.careers.index') }}" class="sidebar__link {{ request()->routeIs('admin.careers.*') ? 'is-active' : '' }}">
+            <x-ui.icon name="briefcase" class="h-4 w-4" />
+            Careers
+        </a>
+        <a href="{{ route('admin.packages.index') }}" class="sidebar__link {{ request()->routeIs('admin.packages.*') ? 'is-active' : '' }}">
+            <x-ui.icon name="heart" class="h-4 w-4" />
+            Packages
+        </a>
     </div>
 
     <div>

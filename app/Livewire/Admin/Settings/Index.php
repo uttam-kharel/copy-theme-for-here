@@ -50,9 +50,29 @@ class Index extends Component
         'contact.form_subject_label',
         'contact.form_subject_placeholder',
         'contact.form_message_label',
-        'contact.form_message_placeholder',
-        'departments.badge_doctors',
+        'contact.form_message_placeholder',            'departments.badge_doctors',
         'departments.badge_services',
+        // Careers
+        'careers.eyebrow',
+        'careers.title',
+        'careers.subtitle',
+        'careers.back_label',
+        'careers.description_heading',
+        'careers.requirements_heading',
+        'careers.apply_heading',
+        'careers.apply_button',
+        'careers.apply_success',
+        'careers.empty_title',
+        'careers.empty_description',
+        // Packages
+        'packages.eyebrow',
+        'packages.title',
+        'packages.subtitle',
+        'packages.cta_label',
+        'packages.cta_url',
+        'packages.popular_badge',
+        'packages.empty_title',
+        'packages.empty_description',
     ];
 
     public function mount(): void
@@ -145,6 +165,27 @@ class Index extends Component
             // Department badges
             'settings.departments.badge_doctors' => ['nullable', 'string', 'max:20'],
             'settings.departments.badge_services' => ['nullable', 'string', 'max:20'],
+            // Careers
+            'settings.careers.eyebrow' => ['nullable', 'string', 'max:60'],
+            'settings.careers.title' => ['nullable', 'string', 'max:120'],
+            'settings.careers.subtitle' => ['nullable', 'string', 'max:300'],
+            'settings.careers.back_label' => ['nullable', 'string', 'max:40'],
+            'settings.careers.description_heading' => ['nullable', 'string', 'max:60'],
+            'settings.careers.requirements_heading' => ['nullable', 'string', 'max:60'],
+            'settings.careers.apply_heading' => ['nullable', 'string', 'max:60'],
+            'settings.careers.apply_button' => ['nullable', 'string', 'max:40'],
+            'settings.careers.apply_success' => ['nullable', 'string', 'max:300'],
+            'settings.careers.empty_title' => ['nullable', 'string', 'max:60'],
+            'settings.careers.empty_description' => ['nullable', 'string', 'max:300'],
+            // Packages
+            'settings.packages.eyebrow' => ['nullable', 'string', 'max:60'],
+            'settings.packages.title' => ['nullable', 'string', 'max:120'],
+            'settings.packages.subtitle' => ['nullable', 'string', 'max:300'],
+            'settings.packages.cta_label' => ['nullable', 'string', 'max:40'],
+            'settings.packages.cta_url' => ['nullable', 'string', 'max:255'],
+            'settings.packages.popular_badge' => ['nullable', 'string', 'max:30'],
+            'settings.packages.empty_title' => ['nullable', 'string', 'max:60'],
+            'settings.packages.empty_description' => ['nullable', 'string', 'max:300'],
         ];
     }
 

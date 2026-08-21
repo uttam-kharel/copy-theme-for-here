@@ -31,6 +31,8 @@
 <body class="flex min-h-dvh flex-col">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     {{ $slot }}
+    <x-website.notification-popup />
+    @stack('scripts')
     @livewireScripts
 </body>
 

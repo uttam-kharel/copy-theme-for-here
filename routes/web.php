@@ -8,12 +8,15 @@ use App\Livewire\Admin\Navigations\Edit as NavigationEdit;
 use App\Livewire\Cms\PageBuilder;
 use App\Livewire\Website\Blog\Index;
 use App\Livewire\Website\Blog\Show;
+use App\Livewire\Website\Careers;
+use App\Livewire\Website\CareerShow;
 use App\Livewire\Website\Contact;
 use App\Livewire\Website\Departments;
 use App\Livewire\Website\DepartmentShow;
 use App\Livewire\Website\Doctors;
 use App\Livewire\Website\DoctorShow;
 use App\Livewire\Website\Home;
+use App\Livewire\Website\Packages;
 use App\Livewire\Website\Services;
 use Illuminate\Support\Facades\Route;
 
@@ -26,6 +29,9 @@ Route::get('/services', Services::class)->name('services');
 Route::get('/blog', Index::class)->name('blog.index');
 Route::get('/blog/{post:slug}', Show::class)->name('blog.show');
 Route::get('/contact', Contact::class)->name('contact');
+Route::get('/careers', Careers::class)->name('careers');
+Route::get('/careers/{career}', CareerShow::class)->name('careers.show');
+Route::get('/packages', Packages::class)->name('packages');
 
 // Admin authentication
 Route::middleware('guest')->group(function () {
@@ -70,4 +76,16 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::get('/media', App\Livewire\Admin\Media\Index::class)->name('media.index');
     Route::get('/messages', App\Livewire\Admin\Messages\Index::class)->name('messages.index');
+
+    Route::get('/notifications', App\Livewire\Admin\Notifications\Index::class)->name('notifications.index');
+    Route::get('/notifications/create', App\Livewire\Admin\Notifications\Create::class)->name('notifications.create');
+    Route::get('/notifications/{record}/edit', App\Livewire\Admin\Notifications\Edit::class)->name('notifications.edit');
+
+    Route::get('/careers', App\Livewire\Admin\Careers\Index::class)->name('careers.index');
+    Route::get('/careers/create', App\Livewire\Admin\Careers\Create::class)->name('careers.create');
+    Route::get('/careers/{record}/edit', App\Livewire\Admin\Careers\Edit::class)->name('careers.edit');
+
+    Route::get('/packages', App\Livewire\Admin\Packages\Index::class)->name('packages.index');
+    Route::get('/packages/create', App\Livewire\Admin\Packages\Create::class)->name('packages.create');
+    Route::get('/packages/{record}/edit', App\Livewire\Admin\Packages\Edit::class)->name('packages.edit');
 });

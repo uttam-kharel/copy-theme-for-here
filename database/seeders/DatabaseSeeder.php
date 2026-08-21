@@ -28,6 +28,8 @@ class DatabaseSeeder extends Seeder
             DoctorSeeder::class,
             TestimonialSeeder::class,
             PostSeeder::class,
+            CareerSeeder::class,
+            PackageSeeder::class,
         ]);
     }
 }
@@ -99,6 +101,27 @@ class SettingSeeder extends Seeder
             // Department badges
             'departments.badge_doctors' => 'doctors',
             'departments.badge_services' => 'services',
+            // Careers page
+            'careers.eyebrow' => 'Join our team',
+            'careers.title' => 'Build Your Career With Us',
+            'careers.subtitle' => 'We are always looking for talented professionals who share our passion for patient care.',
+            'careers.back_label' => 'All Careers',
+            'careers.description_heading' => 'About This Role',
+            'careers.requirements_heading' => 'Requirements',
+            'careers.apply_heading' => 'Apply For This Position',
+            'careers.apply_button' => 'Submit Application',
+            'careers.apply_success' => 'Thank you for your application! Our HR team will review it and get back to you soon.',
+            'careers.empty_title' => 'No open positions',
+            'careers.empty_description' => 'We do not have any open positions right now. Check back soon or send your resume to our HR department.',
+            // Packages page
+            'packages.eyebrow' => 'Health Packages',
+            'packages.title' => 'Preventive Health Check-ups',
+            'packages.subtitle' => 'Comprehensive health screening packages designed to detect potential issues early.',
+            'packages.cta_label' => 'Book Now',
+            'packages.cta_url' => '/contact',
+            'packages.popular_badge' => 'Most Popular',
+            'packages.empty_title' => 'No packages available',
+            'packages.empty_description' => 'Health packages are being prepared. Please check back soon.',
             // Blog page
             'blog.eyebrow' => 'Health blog',
             'blog.title' => 'Tips For A Healthier Life',

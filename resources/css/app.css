@@ -31,6 +31,7 @@
 @import './website/sections/cta';
 @import './website/sections/contact';
 @import './website/sections/blog';
+@import './website/sections/packages';
 @import './cms/blocks';
 @import './cms/editor';
 @import './cms/preview';
