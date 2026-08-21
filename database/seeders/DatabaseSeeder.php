@@ -113,6 +113,13 @@ class SettingSeeder extends Seeder
             'careers.apply_success' => 'Thank you for your application! Our HR team will review it and get back to you soon.',
             'careers.empty_title' => 'No open positions',
             'careers.empty_description' => 'We do not have any open positions right now. Check back soon or send your resume to our HR department.',
+            'careers.view_details' => 'View Details',
+            'careers.form_name_label' => 'Full Name',
+            'careers.form_email_label' => 'Email',
+            'careers.form_phone_label' => 'Phone',
+            'careers.form_resume_label' => 'Resume (PDF/DOC, max 5MB)',
+            'careers.form_cover_label' => 'Cover Letter',
+            'careers.form_cover_placeholder' => 'Tell us why you are a great fit for this role...',
             // Packages page
             'packages.eyebrow' => 'Health Packages',
             'packages.title' => 'Preventive Health Check-ups',

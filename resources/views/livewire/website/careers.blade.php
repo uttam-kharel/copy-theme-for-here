@@ -32,7 +32,7 @@
                             </div>
                         </div>
                         <span class="inline-flex items-center gap-1 text-sm font-medium text-primary-700 dark:text-primary-300">
-                            View Details
+                            {{ \App\Models\Setting::get('careers.view_details', 'View Details') }}
                             <x-ui.icon name="arrow-right" class="h-4 w-4" />
                         </span>
                     </div>

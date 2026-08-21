@@ -52,34 +52,33 @@
             <form wire:submit="apply" class="card space-y-5 p-6 sm:p-8">
                 <div class="grid gap-5 sm:grid-cols-2">
                     <div class="field">
-                        <label class="field__label" for="app-name">Full Name *</label>
+                        <label class="field__label" for="app-name">{{ \App\Models\Setting::get('careers.form_name_label', 'Full Name') }} *</label>
                         <input id="app-name" type="text" class="input" wire:model="name" autocomplete="name" />
                         @error('name') <p class="field__error">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="field">
-                        <label class="field__label" for="app-email">Email *</label>
+                        <label class="field__label" for="app-email">{{ \App\Models\Setting::get('careers.form_email_label', 'Email') }} *</label>
                         <input id="app-email" type="email" class="input" wire:model="email" autocomplete="email" />
                         @error('email') <p class="field__error">{{ $message }}</p> @enderror
                     </div>
 
                     <div class="field">
-                        <label class="field__label" for="app-phone">Phone</label>
+                        <label class="field__label" for="app-phone">{{ \App\Models\Setting::get('careers.form_phone_label', 'Phone') }}</label>
                         <input id="app-phone" type="tel" class="input" wire:model="phone" autocomplete="tel" />
                     </div>
 
                     <div class="field">
-                        <label class="field__label" for="app-resume">Resume (PDF/DOC, max 5MB)</label>
+                        <label class="field__label" for="app-resume">{{ \App\Models\Setting::get('careers.form_resume_label', 'Resume (PDF/DOC, max 5MB)') }}</label>
                         <input id="app-resume" type="file" class="file-input" wire:model="resume"
                             accept=".pdf,.doc,.docx" />
                         @error('resume') <p class="field__error">{{ $message }}</p> @enderror
                     </div>
                 </div>
 
-                <div class="field">
-                    <label class="field__label" for="app-cover">Cover Letter</label>
+                <div class="field">                        <label class="field__label" for="app-cover">{{ \App\Models\Setting::get('careers.form_cover_label', 'Cover Letter') }}</label>
                     <textarea id="app-cover" rows="5" class="textarea" wire:model="cover_letter"
-                        placeholder="Tell us why you are a great fit for this role..."></textarea>
+                        placeholder="{{ \App\Models\Setting::get('careers.form_cover_placeholder', 'Tell us why you are a great fit for this role...') }}"></textarea>
                 </div>
 
                 <button type="submit" class="btn btn--primary btn--lg">
